@@ -744,3 +744,71 @@
 - **SUB002 Compatibility (`0.70*Config_A + 0.20*LR_NL + 0.10*NN` vs `SUB002`):** LogLoss `1.305292` (vs `1.303971`), `EXP002 F1 = 0.419007` (`-0.001013`), `EXP011 F1 = 0.422285` (`+0.000064`, 95% CI `[-0.00174, +0.00199]`, `P=0.539`), `testW_011 = 0.426998` (vs `0.427037`).
 - **Config B & 2024 Check:** Skipped cleanly (`161.9s < 300s` remaining budget). Target (`+0.010` over `EXP005`) not achieved within the 25-minute CPU budget.
 - **Artifacts:** `artifacts/exp016/model_a.cbm`, `artifacts/exp016/val25_probs_a.csv`, `artifacts/exp016/metrics.json` (all prior submissions/artifacts preserved).
+
+---
+
+## EXP018 — Conditional Player Profiles & Categorical Interactions (`2022–2024 → 2025`)
+- **Date:** 2026-12-21
+- **Scripts:** `src/exp018_features.py` (5-fold match-grouped `StratifiedGroupKFold` OOF marginal & conditional encoder), `src/exp018_run.py`, `src/exp018_eval_c.py`
+- **Leakage Checks:** Verified zero `match_id` overlap across all 5 training OOF folds (`fit ~153.8k / oof ~38.4k` rows), exact row sum `== 1.0` (`atol=1e-9`) across all 7 probability blocks, `val_df` label-permutation bit-exact invariance (`X_tr` & `X_va` unchanged), and `2022` non-uniform coverage (`batter_hist_n` mean `376.56`, `prob_wicket` std `0.0724`).
+- **Setup:**
+  - **Experiment A (`EXP_A_CTR2`):** Exact `EXP005` `95`-feature pipeline & CatBoost config (`iterations=1000, es=50, one_hot_max_size=16, seed=42`), changing only `max_ctr_complexity=2`.
+  - **Experiment B (`EXP_B_OOF_COND`):** `EXP005` `max_ctr_complexity=1` + `135` features: replaced the `16` earlier-season marginal `batter_hist_*` / `bowler_hist_*` features with match-grouped 5-fold OOF marginal profiles (eliminating `2022` uniform `1/7` priors) and added `5 × (1 count + 7 Bayesian independence-shrunk probs)` conditional profiles for `batter_id × pace_spin` (`m=20`), `batter_id × field_plan` (`m=15`), `batter_id × bowl_style` (`m=15`), `bowler_id × field_plan` (`m=15`), and `venue_id × pitch` (`m=30`).
+  - **Experiment C (Gate-Guided Combine/Blend):** Rejected `max_ctr_complexity=2` (failed badly in Exp A); evaluated `EXP_B_OOF_COND` blended with `EXP005` / `EXP006` / `SUB002` components without redundant retraining.
+
+### Comparison (`2025` Validation, `N = 64,328`, `1,150` matches)
+| Candidate | Runtime (`fit/tot`) | LogLoss (`testW_LL`) | `argmax` F1 | `EXP002` F1 (`testW`) | `EXP011` F1 (`testW`) | Unseen-Any F1 (`LL`) | `ΔEXP002` / `ΔEXP011` vs `SUB002` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `EXP005_Control` (`95` feat, `CTR=1`) | `648.6s / 670.9s` | `1.313623` (`1.301968`) | `0.373984` | `0.417845` (`0.421660`) | `0.419079` (`0.423439`) | `0.399286` (`1.362600`) | `-0.002174` / `-0.003141` |
+| `EXP_A_CTR2` (`95` feat, `CTR=2`) | `789.7s / 830.6s` | `1.328245` (`1.317059`) | `0.366605` | `0.404511` (`0.406577`) | `0.407847` (`0.411264`) | `0.376882` (`1.388249`) | `-0.015509` / `-0.014374` |
+| `EXP_B_OOF_COND` (`135` feat, `CTR=1`) | `777.9s / 832.3s` | `1.312238` (`1.300840`) | `0.376142` | `0.416172` (`0.419564`) | `0.419059` (`0.423127`) | `0.390408` (`1.379256`) | `-0.003847` / `-0.003161` |
+| `SUB002_Ctrl` (`70_05+20_LR+10_NN`) | baseline | `1.303971` (`1.292141`) | `0.377116` | `0.420019` (`0.424027`) | `0.422220` (`0.427037`) | `0.400414` (`1.352468`) | `0.000000` / `0.000000` |
+| `EXP6_Ctrl` (`70_0135+20_LR+10_NN`) | baseline | `1.301633` (`1.289578`) | `0.377914` | **`0.421599`** (`0.425913`) | `0.423834` (`0.428501`) | **`0.402623`** (`1.349870`) | `+0.001580` / `+0.001614` |
+| `C1_Blend` (`70_B+20_LR+10_NN`) | eval only | `1.302183` (`1.290537`) | `0.376732` | `0.420577` (`0.424224`) | `0.423555` (`0.427263`) | `0.397428` (`1.362041`) | `+0.000558` / `+0.001335` |
+| `C2_Blend` (`35_05+35_B+20_LR+10_NN`) | eval only | `1.299386` (`1.287633`) | `0.377772` | `0.421038` (`0.424810`) | `0.424541` (`0.428323`) | `0.399601` (`1.352507`) | `+0.001019` / `+0.002321` (`P=0.989`) |
+| `C3_Blend` (`70_0135B+20_LR+10_NN`) | eval only | **`1.299264`** (**`1.287300`**) | **`0.378022`** | `0.421485` (`0.425178`) | **`0.424845`** (**`0.428993`**) | `0.400613` (`1.349704`) | **`+0.001466`** / **`+0.002625`** (`P=0.997`) |
+
+- **Per-Class F1 (`EXP002` frozen, `EXP005 → EXP_A / EXP_B`):**
+  - `EXP_A`: broad collapse (`wicket -0.0329`, `extra -0.0238`, `dot -0.0184`, `double -0.0099`, `six -0.0062`, `four -0.0049`, `single +0.0027`); `batter_id` (`17.10%`) and `bowler_id` (`10.97%`) pairwise CTRs heavily overfit training permutations (`learn 1.2634` vs `val 1.3282`).
+  - `EXP_B`: strong `wicket` gain (`0.4121 → 0.4246`, `+0.0125`), `six` (`+0.0018`), `single` (`+0.0014`), offset by `extra` (`-0.0127`), `four` (`-0.0079`), `dot` (`-0.0041`), `double` (`-0.0028`) and unseen-player regression (`unseen_bowler` F1 `0.3763 → 0.3548`, LL `1.4121 → 1.4504`). Conditional features (`cond_bwl_fp_prob_extra` `#3`, `cond_bat_bs_prob_dot` `#5`, `cond_bat_ps_prob_six` `#10`, `cond_bat_bs_prob_wicket` `#11`, `cond_ven_pt_prob_six` `#19`) ranked strongly, lowering standalone `dev_eval` LL by `-0.003629` and enabling sub-`1.300` ensemble LogLoss (`1.299264` in `C3_Blend`).
+- **Decision Gate Assessment:** **Below `0.003` gate.** No standalone model or controlled blend clears `+0.003` Macro-F1 over `EXP005` / `SUB002` under frozen `EXP002` multipliers (max `+0.001466` `C3_Blend`, or `+0.002625` under `EXP011`). Per gate rules, do not pursue expensive extra tuning/refit without explicit approval; existing **`SUB003` (`SUB002` + `EXP011`, ready to upload)** remains the lowest-risk submission candidate (`0.422220` `EXP011`, `0.427037` `testW_011`, strongest unseen-player stability, zero OOF refit cost).
+- **Artifacts:** `artifacts/exp018/exp_a_ctr2/`, `artifacts/exp018/exp_b_oof_cond/`, `artifacts/exp018/summary.json` (`SUB001`, `SUB002`, `SUB003`, and all prior artifacts preserved).
+
+---
+
+## EXP019 — Structured Generative-Inspired Sparse Multinomial Model (`2022–2024 → 2025`)
+- **Date:** 2026-12-21
+- **Script:** `src/exp019_generative_lr.py` (total runtime `154.61s` < `300s` budget: `15.98s` sparse matrix build, `116.8s` L-BFGS fit at `220/220` iters `ConvergenceWarning`)
+- **Sparse Design (`(192201, 12556)` CSR):** Combined `EXP007` nonlinear base (`2,804` cols) + standardized empirically discovered regime indicators (`RRR <= 6` + hinges, `batter_balls` settlement bins, non-monotonic `this_over_extras x streak` & `dew` regimes, multi-wicket over pressure `bb<=2 & tow>=2 & bw>=2`, `bwl 13-18 & bw>=3`, `bowler_econ` bins) + low-card context OHE (`fp_x_bw2p`, `role_x_tow`, `rrr_easy_x_wickets`) + 5 block-scaled interaction OHE matrices (`bat_x_ps` `1583` cols $\gamma=0.45$ [$4.94\times$ L2], `bat_x_fp` `3278` cols $\gamma=0.35$ [$8.16\times$], `bat_x_bs` `3436` cols $\gamma=0.30$ [$11.11\times$], `bwl_x_fp` `1235` cols $\gamma=0.35$ [$8.16\times$], `ven_x_pt` `144` cols $\gamma=0.60$ [$2.78\times$]).
+
+### `2025` Validation Comparison
+| Model | LogLoss (`testW_LL`) | `argmax` F1 | `EXP002` F1 (`testW`) | `EXP011` F1 (`testW`) |
+|---|---:|---:|---:|---:|
+| `EXP007_LR_Nonlinear` | `1.323376` (`1.311545`) | `0.376920` | `0.410469` (`0.414085`) | `0.412398` (`0.416494`) |
+| `EXP008_NN` | `1.322812` (`1.311251`) | `0.363655` | `0.410244` (`0.414820`) | `0.413559` (`0.418576`) |
+| `EXP019_StructMLR` | `1.325907` (`1.314202`) | `0.377218` | `0.408500` (`0.411657`) | `0.410853` (`0.414301`) |
+| `Blend_50_LR7_50_EXP19` | `1.321113` (`1.309292`) | `0.378182` | `0.410844` (`0.413674`) | `0.413234` (`0.416833`) |
+| `SUB002 (70_05+20_LR7+10_NN)` | `1.303971` (`1.292141`) | `0.377116` | `0.420019` (`0.424027`) | `0.422220` (`0.427037`) |
+| `SUB002_rep_EXP19` | `1.303351` (`1.291560`) | `0.376728` | `0.420465` (`0.423978`) | `0.422318` (`0.427026`) |
+| `6M_Regime_LR7` | `1.297343` (`1.285447`) | `0.379060` | `0.422783` (`0.426581`) | `0.425141` (`0.429267`) |
+| `6M_Regime_EXP19` | `1.297020` (`1.285158`) | **`0.379437`** | `0.422116` (`0.425743`) | **`0.425571`** (`0.429255`) |
+| `6M_Regime_mix_LR7_EXP19` | **`1.296999`** (**`1.285118`**) | `0.379299` | `0.422605` (`0.426210`) | `0.425403` (`0.429312`) |
+
+- **Per-Class F1 (`EXP002`, `EXP019` vs `EXP007` / `EXP008_NN`):** `dot` `0.5667` (`-0.0121` / `-0.0160`), `double` `0.2189` (`-0.0046` / `+0.0041`), `extra` `0.2896` (`+0.0046` / `-0.0052`), `four` `0.3844` (`-0.0065` / `-0.0144`), `single` `0.4976` (`+0.0032` / `0.0000`), `six` `0.4890` (`-0.0002` / `+0.0075`), `wicket` `0.4133` (`+0.0018` / `+0.0118`).
+- **Bootstrap & Gate:** `EXP019 - EXP007` (`EXP002`): `-0.001970` (`[-0.004254, +0.000273]`, `P=0.044`); `EXP019 - EXP008_NN`: `-0.001744` (`[-0.005418, +0.001961]`, `P=0.195`). **Target (`+0.010` Macro-F1) NOT MET** — no full-data refitting performed; `SUB006` and all existing submissions preserved.
+- **Artifacts:** `artifacts/exp019/val_probs.csv`, `artifacts/exp019/metrics.json`.
+
+---
+
+## EXP020 — Complete 4-Node Hierarchical Factorization (`HierLR` & `HierNN_135`, `2022–2024 → 2025`)
+- **Date:** 2026-12-21
+- **Script:** `src/exp020_hierarchical.py` (`264.84s` < `480s` limit; `0` CatBoost training)
+- **Factorization:** `Node L1`: `{wicket, extra, rem}` → `Node L2|rem`: `{boundary, non_boundary}` → `Node L3a|bnd`: `{four, six}` & `Node L3b|non_bnd`: `{dot, single, double}`. Verified exact product reconstruction (`sum == 1.0`, `atol=1e-7`).
+- **`EXP020_HierLR` (`143.0s`, `(192201, 2920)` CSR with 135 OOF profiles + discovered indicators):** `LL = 1.327142`, `EXP002 F1 = 0.408691`, `Shr50 F1 = 0.410180` (worse than flat `EXP007`).
+- **`EXP020_HierNN_135` (`65.3s` across 4 dedicated `TabularEmbeddingMLP` nodes: `l1` ep6 `0.3497`, `l2` ep6 `0.4346`, `l3a` ep6 `0.4706`, `l3b` ep4 `0.7395`):**
+  - Best non-CatBoost single model: **`LL = 1.319334`** (`testW_LL = 1.307785`, `-0.003478` vs `EXP008_NN`), **`EXP002 F1 = 0.413949`** (`+0.003705` vs `EXP008_NN`), `Shr50 F1 = 0.415763` (`dbl_PR 0.184254` vs `EXP008 0.179423`, `ext_PR 0.246932` vs `0.238820`). Still trails `SUB006` standalone (`1.297343` LL, `0.425763` `Shr50 F1`).
+- **Blends with `SUB006`:**
+  - `SUB006_90_plus_10_HierNN`: **`LL = 1.296114`** (`testW = 1.284212`), `EXP002 F1 = 0.423015` (`+0.000232`), `EXP011 F1 = 0.426007` (`+0.000866`), **`Shr50 F1 = 0.426567`** (`+0.000804`, `P(>SUB006)=0.955`, `testW_Shr50 = 0.431040`), `dbl_PR 0.191402`, `ext_PR 0.260199` (per-class vs `SUB006`: `wicket +0.0035`, `double +0.0022`, `four +0.0009`, `dot +0.0001`, `extra +0.0001`, `six -0.0004`, `single -0.0008`).
+  - `SUB006_85_plus_15_HierBlend` (`7.5% HierLR + 7.5% HierNN`): `LL = 1.295635` (`testW = 1.283759`), `Shr50 F1 = 0.426360` (`+0.000598`, `P=0.859`).
+- **Refit Decision:** Modest ensemble gain (`+0.00080` F1 / `-0.00123` LL) does not trigger automatic refitting; `SUB006` preserved intact (`~90s` full-data refit estimated if `SUB006 + 10% HierNN_135` is approved).
+- **Artifacts:** `artifacts/exp020/val_probs.csv`, `artifacts/exp020/metrics.json`.

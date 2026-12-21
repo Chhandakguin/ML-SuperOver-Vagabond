@@ -1,0 +1,360 @@
+{
+  "stage": "EXP_B_OOF_COND",
+  "seed": 42,
+  "n_train": 192201,
+  "n_val": 64328,
+  "n_features": 135,
+  "n_cat_features": 23,
+  "max_ctr_complexity": 1,
+  "best_iteration": 453,
+  "tree_count": 454,
+  "learning_rate": 0.1199510022997856,
+  "runtime_seconds": {
+    "feature_engineering": 12.97,
+    "model_fit": 777.9
+  },
+  "results": {
+    "model": "EXP_B_OOF_COND",
+    "full_logloss": 1.312237824645386,
+    "dev_eval_logloss": 1.3193163835455468,
+    "test_weighted_logloss": 1.3008397014221396,
+    "argmax_f1": 0.3761416436393056,
+    "exp002_f1": 0.416172167286535,
+    "exp002_eval_f1": 0.4133297169216014,
+    "exp002_test_w_f1": 0.419563902926582,
+    "exp002_acc": 0.47239149359532395,
+    "exp011_f1": 0.41905921109465183,
+    "exp011_eval_f1": 0.4177444890154236,
+    "exp011_test_w_f1": 0.4231267620191703,
+    "per_class_f1_002": {
+      "dot": 0.5677795327051903,
+      "double": 0.22618907809747504,
+      "extra": 0.2995964487489911,
+      "four": 0.4024101019165438,
+      "single": 0.500371283452639,
+      "six": 0.4922624301265078,
+      "wicket": 0.42459629595839793
+    },
+    "per_class_delta_vs_exp005_002": {
+      "dot": -0.004057645186173353,
+      "double": -0.002804241954089459,
+      "extra": -0.012666300879660475,
+      "four": -0.007886008011847911,
+      "single": 0.0013793783038322238,
+      "six": 0.001789984418444135,
+      "wicket": 0.0125332638989884
+    },
+    "per_class_f1_011": {
+      "dot": 0.574111334674715,
+      "double": 0.23458256831191274,
+      "extra": 0.3034504998387617,
+      "four": 0.40058752837494993,
+      "single": 0.5073468096730598,
+      "six": 0.4930402468980286,
+      "wicket": 0.4202954898911353
+    },
+    "unseen": {
+      "unseen_batter": {
+        "n": 8426,
+        "logloss": 1.4108606083329243,
+        "exp002_f1": 0.37777216917482254,
+        "exp005_logloss": 1.3927992530335953,
+        "exp005_exp002_f1": 0.39006382474260143
+      },
+      "unseen_bowler": {
+        "n": 8992,
+        "logloss": 1.450448449731936,
+        "exp002_f1": 0.35484658894480786,
+        "exp005_logloss": 1.4121305749151771,
+        "exp005_exp002_f1": 0.37633437727280566
+      },
+      "unseen_any": {
+        "n": 22376,
+        "logloss": 1.3792559278702385,
+        "exp002_f1": 0.3904075674305452,
+        "exp005_logloss": 1.3626001362809053,
+        "exp005_exp002_f1": 0.3992860236440726
+      }
+    },
+    "bootstrap_vs_exp005": {
+      "exp002": {
+        "n_matches": 1150,
+        "n_boot": 1000,
+        "observed_delta": -0.0016730813443581183,
+        "boot_mean_delta": -0.0016910535849232536,
+        "boot_std_delta": 0.0016468005265317255,
+        "ci95_low": -0.004985324208776329,
+        "ci95_high": 0.001507465245222382,
+        "prob_positive": 0.157
+      },
+      "exp011": {
+        "n_matches": 1150,
+        "n_boot": 1000,
+        "observed_delta": -1.9538850882239167e-05,
+        "boot_mean_delta": -1.7716546025181136e-05,
+        "boot_std_delta": 0.0016428127005906133,
+        "ci95_low": -0.0033967196917996613,
+        "ci95_high": 0.0031440294320447884,
+        "prob_positive": 0.518
+      }
+    },
+    "blend_replace_exp005": {
+      "logloss": 1.3021834838918016,
+      "test_w_logloss": 1.2905369222895102,
+      "exp002_f1": 0.42057749820145307,
+      "exp011_f1": 0.4235546633312307,
+      "exp011_test_w_f1": 0.42726311164324027,
+      "bootstrap_002_vs_sub002": {
+        "n_matches": 1150,
+        "n_boot": 1000,
+        "observed_delta": 0.0005581515420760019,
+        "boot_mean_delta": 0.0005757145213822739,
+        "boot_std_delta": 0.0013783299304325983,
+        "ci95_low": -0.0021357582278895976,
+        "ci95_high": 0.0032744315896983634,
+        "prob_positive": 0.659
+      },
+      "bootstrap_011_vs_sub002": {
+        "n_matches": 1150,
+        "n_boot": 1000,
+        "observed_delta": 0.0013345031619471648,
+        "boot_mean_delta": 0.0012970799018280962,
+        "boot_std_delta": 0.0013680580261851432,
+        "ci95_low": -0.0015524247777014138,
+        "ci95_high": 0.00386964596910314,
+        "prob_positive": 0.83
+      }
+    },
+    "blend_half_plus_sub002": {
+      "logloss": 1.299386138439903,
+      "test_w_logloss": 1.287633234386738,
+      "exp002_f1": 0.421038436300121,
+      "exp011_f1": 0.4245410996534261,
+      "exp011_test_w_f1": 0.42832306255430524,
+      "bootstrap_002_vs_sub002": {
+        "n_matches": 1150,
+        "n_boot": 1000,
+        "observed_delta": 0.001019089640743931,
+        "boot_mean_delta": 0.0010243052159287565,
+        "boot_std_delta": 0.0010480582636155848,
+        "ci95_low": -0.0010175562907755343,
+        "ci95_high": 0.0029607734330589063,
+        "prob_positive": 0.833
+      },
+      "bootstrap_011_vs_sub002": {
+        "n_matches": 1150,
+        "n_boot": 1000,
+        "observed_delta": 0.0023209394841425812,
+        "boot_mean_delta": 0.0023061389825336826,
+        "boot_std_delta": 0.000976693860811366,
+        "ci95_low": 0.00030443370064587026,
+        "ci95_high": 0.004140387232460512,
+        "prob_positive": 0.989
+      }
+    }
+  },
+  "top_25_features": [
+    {
+      "feature": "required_run_rate",
+      "importance": 6.193167313917797
+    },
+    {
+      "feature": "batter_balls",
+      "importance": 4.227085488810753
+    },
+    {
+      "feature": "cond_bwl_fp_prob_extra",
+      "importance": 4.135643597716645
+    },
+    {
+      "feature": "batter_innings_sr",
+      "importance": 3.0691866447422633
+    },
+    {
+      "feature": "cond_bat_bs_prob_dot",
+      "importance": 2.9413534868565
+    },
+    {
+      "feature": "batter_runs",
+      "importance": 2.6286322040897856
+    },
+    {
+      "feature": "bowler_hist_prob_extra",
+      "importance": 2.551840967186678
+    },
+    {
+      "feature": "prev_ball",
+      "importance": 2.4714098384715864
+    },
+    {
+      "feature": "pitch",
+      "importance": 2.387251312842657
+    },
+    {
+      "feature": "cond_bat_ps_prob_six",
+      "importance": 2.349663946025362
+    },
+    {
+      "feature": "cond_bat_bs_prob_wicket",
+      "importance": 2.279140544915421
+    },
+    {
+      "feature": "batter_hist_prob_four",
+      "importance": 2.214272566489905
+    },
+    {
+      "feature": "boundary_m",
+      "importance": 2.167104259880389
+    },
+    {
+      "feature": "bowler_hist_prob_wicket",
+      "importance": 2.0535819559488093
+    },
+    {
+      "feature": "cond_bat_fp_prob_single",
+      "importance": 2.0309909175038725
+    },
+    {
+      "feature": "this_over_last",
+      "importance": 1.9458526901219226
+    },
+    {
+      "feature": "venue_id",
+      "importance": 1.9387029385739174
+    },
+    {
+      "feature": "bowler_hist_prob_dot",
+      "importance": 1.9063027042959872
+    },
+    {
+      "feature": "cond_ven_pt_prob_six",
+      "importance": 1.8613009839191377
+    },
+    {
+      "feature": "cond_bat_bs_prob_six",
+      "importance": 1.7545120701088261
+    },
+    {
+      "feature": "cond_bat_fp_prob_four",
+      "importance": 1.7435351595979587
+    },
+    {
+      "feature": "cond_bat_fp_prob_six",
+      "importance": 1.6428137209259583
+    },
+    {
+      "feature": "fielders_out",
+      "importance": 1.630580072392753
+    },
+    {
+      "feature": "cond_bat_ps_prob_single",
+      "importance": 1.6237967847920443
+    },
+    {
+      "feature": "cond_ven_pt_prob_double",
+      "importance": 1.5932291142496373
+    }
+  ],
+  "extra_meta": {
+    "n_folds": 5,
+    "fold_stats": [
+      {
+        "fold": 0,
+        "n_fit_rows": 153733,
+        "n_oof_rows": 38468,
+        "n_fit_matches": 2757,
+        "n_oof_matches": 693
+      },
+      {
+        "fold": 1,
+        "n_fit_rows": 153761,
+        "n_oof_rows": 38440,
+        "n_fit_matches": 2761,
+        "n_oof_matches": 689
+      },
+      {
+        "fold": 2,
+        "n_fit_rows": 153789,
+        "n_oof_rows": 38412,
+        "n_fit_matches": 2761,
+        "n_oof_matches": 689
+      },
+      {
+        "fold": 3,
+        "n_fit_rows": 153755,
+        "n_oof_rows": 38446,
+        "n_fit_matches": 2762,
+        "n_oof_matches": 688
+      },
+      {
+        "fold": 4,
+        "n_fit_rows": 153766,
+        "n_oof_rows": 38435,
+        "n_fit_matches": 2759,
+        "n_oof_matches": 691
+      }
+    ],
+    "replaced_marginal_cols": [
+      "batter_hist_n",
+      "batter_hist_prob_dot",
+      "batter_hist_prob_double",
+      "batter_hist_prob_extra",
+      "batter_hist_prob_four",
+      "batter_hist_prob_single",
+      "batter_hist_prob_six",
+      "batter_hist_prob_wicket",
+      "bowler_hist_n",
+      "bowler_hist_prob_dot",
+      "bowler_hist_prob_double",
+      "bowler_hist_prob_extra",
+      "bowler_hist_prob_four",
+      "bowler_hist_prob_single",
+      "bowler_hist_prob_six",
+      "bowler_hist_prob_wicket"
+    ],
+    "added_conditional_cols": [
+      "cond_bat_ps_n",
+      "cond_bat_ps_prob_dot",
+      "cond_bat_ps_prob_double",
+      "cond_bat_ps_prob_extra",
+      "cond_bat_ps_prob_four",
+      "cond_bat_ps_prob_single",
+      "cond_bat_ps_prob_six",
+      "cond_bat_ps_prob_wicket",
+      "cond_bat_fp_n",
+      "cond_bat_fp_prob_dot",
+      "cond_bat_fp_prob_double",
+      "cond_bat_fp_prob_extra",
+      "cond_bat_fp_prob_four",
+      "cond_bat_fp_prob_single",
+      "cond_bat_fp_prob_six",
+      "cond_bat_fp_prob_wicket",
+      "cond_bat_bs_n",
+      "cond_bat_bs_prob_dot",
+      "cond_bat_bs_prob_double",
+      "cond_bat_bs_prob_extra",
+      "cond_bat_bs_prob_four",
+      "cond_bat_bs_prob_single",
+      "cond_bat_bs_prob_six",
+      "cond_bat_bs_prob_wicket",
+      "cond_bwl_fp_n",
+      "cond_bwl_fp_prob_dot",
+      "cond_bwl_fp_prob_double",
+      "cond_bwl_fp_prob_extra",
+      "cond_bwl_fp_prob_four",
+      "cond_bwl_fp_prob_single",
+      "cond_bwl_fp_prob_six",
+      "cond_bwl_fp_prob_wicket",
+      "cond_ven_pt_n",
+      "cond_ven_pt_prob_dot",
+      "cond_ven_pt_prob_double",
+      "cond_ven_pt_prob_extra",
+      "cond_ven_pt_prob_four",
+      "cond_ven_pt_prob_single",
+      "cond_ven_pt_prob_six",
+      "cond_ven_pt_prob_wicket"
+    ],
+    "total_features": 135,
+    "n_cat_cols": 23
+  }
+}

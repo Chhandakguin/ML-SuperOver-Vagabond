@@ -1,0 +1,36 @@
+{
+  "candidate": "SUB004_4M_Regime_Sym_EXP011",
+  "models_used": [
+    "EXP001 (SUB001)",
+    "EXP005 (SUB002)",
+    "LR_Nonlinear (SUB002)",
+    "EXP008_NN (SUB002)"
+  ],
+  "weights_seen": [
+    0.178435,
+    0.411248,
+    0.290662,
+    0.119655
+  ],
+  "weights_unseen_any": [
+    0.166185,
+    0.398121,
+    0.237055,
+    0.198639
+  ],
+  "unseen_any_test_count": 8473,
+  "unseen_any_test_pct": 28.2433,
+  "decision_rule": "EXP011_shrunk_50_round01",
+  "disagreement_vs_sub002_pct": 5.89,
+  "disagreement_vs_sub003_pct": 3.6933,
+  "class_distribution": {
+    "dot": 8773,
+    "double": 2146,
+    "extra": 1533,
+    "four": 3096,
+    "single": 7428,
+    "six": 3417,
+    "wicket": 3607
+  },
+  "runtime_s": 0.79
+}

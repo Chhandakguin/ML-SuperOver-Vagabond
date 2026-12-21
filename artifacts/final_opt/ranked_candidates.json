@@ -1,0 +1,50 @@
+[
+  {
+    "Candidate":"SUB006 (6M_Regime + Shrunk50Affine)",
+    "2025_F1":0.4257627027,
+    "2025_testW_F1":0.4303393245,
+    "Dis_vs_SUB002%":8.1766666667,
+    "Path":"artifacts\\sub006\\submission.csv",
+    "Ready":true
+  },
+  {
+    "Candidate":"SUB006B (C3 + EXP011)",
+    "2025_F1":0.424845,
+    "2025_testW_F1":0.428993,
+    "Dis_vs_SUB002%":6.73,
+    "Path":"artifacts\\sub006_c3\\submission.csv",
+    "Ready":true
+  },
+  {
+    "Candidate":"SUB005 (EXP6 + EXP011)",
+    "2025_F1":0.423834,
+    "2025_testW_F1":0.428501,
+    "Dis_vs_SUB002%":6.52,
+    "Path":"artifacts\\sub005\\submission.csv",
+    "Ready":true
+  },
+  {
+    "Candidate":"SUB004 (4M_Regime_Sym + EXP011)",
+    "2025_F1":0.42332,
+    "2025_testW_F1":0.427831,
+    "Dis_vs_SUB002%":5.89,
+    "Path":"artifacts\\sub004\\submission.csv",
+    "Ready":true
+  },
+  {
+    "Candidate":"SUB003 (SUB002 + EXP011)",
+    "2025_F1":0.42222,
+    "2025_testW_F1":0.427037,
+    "Dis_vs_SUB002%":4.83,
+    "Path":"artifacts\\sub003\\submission.csv",
+    "Ready":true
+  },
+  {
+    "Candidate":"SUB002 (uploaded ctrl)",
+    "2025_F1":0.420019,
+    "2025_testW_F1":0.424027,
+    "Dis_vs_SUB002%":0.0,
+    "Path":"artifacts\\sub002\\submission.csv",
+    "Ready":true
+  }
+]

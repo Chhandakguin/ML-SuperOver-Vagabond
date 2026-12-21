@@ -47,7 +47,12 @@ Solution repository for the **ML Super Over** 7-class multiclass prediction chal
 |---|---|---|---:|---|
 | `SUB001` | `EXP001` CatBoost (`74` feats, `610` trees) | `EXP002` `inv_freq_alpha_0.6` | `0.413505` / `0.415194` | `0.4315` (`Rank 23`) |
 | **`SUB002`** | **`0.70 * CatBoost_EXP005 (330 trees) + 0.20 * LR_Nonlinear + 0.10 * EXP008_NN (6 epochs)`** | `EXP002` `inv_freq_alpha_0.6` | `0.418605` / `0.420019` | **`0.4339` (`Rank 25`, best uploaded)** |
-| `SUB003` | Exact `SUB002` test ensemble probabilities | `EXP011` `shrunk_50_round01` (`{dot:1.0, double:2.8, extra:3.1, four:1.7, single:1.1, six:1.5, wicket:2.0}`) | `0.421203` / `0.422220` | Local candidate (`not uploaded`) |
+| `SUB003` | Exact `SUB002` test ensemble probabilities | `EXP011` `shrunk_50_round01` | `0.421203` / `0.422220` | Local candidate (`not uploaded`) |
+| `SUB004` | `4M_Regime_Sym` (`EXP001+EXP005+LR2+NN` seen/unseen) | `EXP011` `shrunk_50_round01` | `0.422496` / `0.423320` | Local candidate (`not uploaded`) |
+| `SUB005` | `EXP6` (`0.70*(EXP001+EXP003+EXP005)/3 + 0.20*LR2 + 0.10*NN`) | `EXP011` `shrunk_50_round01` | `—` / `0.423834` (`testW 0.428501`) | Local candidate (`not uploaded`) |
+| `SUB006B` | `C3` (`0.70*(01+03+05+EXP_B)/4 + 0.20*LR2 + 0.10*NN`) | `EXP011` `shrunk_50_round01` | `—` / `0.424845` (`testW 0.428993`) | Local candidate (`not uploaded`) |
+| `SUB006` | `6M_Regime` (seen/unseen weights over `01,03,05,EXP_B,LR2,NN`) | `Shrunk50_EXP011_Affine` | `—` / `0.425763` (`testW 0.430339`) | Local candidate (`not uploaded`) |
+| **`SUB007`** | **`0.90 * SUB006 + 0.10 * EXP020_HierNN_135` (`2022–2025` OOF)** | `Shrunk50_EXP011_Affine` | `—` / **`0.426567` (`testW 0.431040`)** | Local candidate (`1.75%` dis vs `SUB006`) |
 
 ## Environment & Reproduction
 
@@ -60,7 +65,7 @@ pip install -r requirements.txt
 
 Pinned dependencies in `requirements.txt`: `numpy==2.5.2`, `pandas==3.1.1`, `scipy==1.18.1`, `scikit-learn==1.9.1`, `catboost==1.2.10`, `lightgbm==4.7.0`.
 
-### 2. Reproduce `SUB002` (Best Public Submission, `0.4339`)
+### 2. Reproduce `SUB002` (Best Uploaded Public Submission, `0.4339`)
 All configuration dependencies required by `src/train_sub002.py` (`artifacts/exp002/decision_rule.json` and `artifacts/exp005/metrics.json`) are committed in this repository, so `SUB002` can be reproduced directly or end-to-end from a clean slate:
 
 - **Direct `SUB002` refit (~`14 min` on 12-core CPU):**
@@ -76,9 +81,23 @@ All configuration dependencies required by `src/train_sub002.py` (`artifacts/exp
   python src/train_sub002.py
   ```
 
-### 3. Reproduce `SUB001` and `SUB003`
+### 3. Reproduce `SUB001`, `SUB003`, `SUB006`, and `SUB007`
 - **`SUB001`:** `python src/train_exp001.py && python src/exp002_decision_rule.py && python src/train_sub001.py`
 - **`SUB003` (after `SUB002`):** `python src/exp011_decision_rule.py && python src/prepare_sub003.py`
+- **`SUB006` (after `SUB001` & `SUB002`):**
+  ```bash
+  python src/exp018_run.py --stage B
+  python src/task1_macro_f1_opt.py
+  python src/task2_conditional_ens.py
+  python src/refit_exp003_and_exp_b.py --model exp003
+  python src/refit_exp003_and_exp_b.py --model exp_b
+  python src/prepare_final_submissions.py --stage sub006
+  ```
+- **`SUB007` (after `SUB006`):**
+  ```bash
+  python src/exp020_hierarchical.py
+  python src/prepare_sub007_hier_nn.py
+  ```
 
 *(Note: `LogisticRegression(..., max_iter=250, solver='lbfgs')` emits an expected `ConvergenceWarning` at iteration 250 on the sparse 3,028-column `LR_Nonlinear` matrix; this behavior is intentionally preserved for exact reproducibility.)*
 

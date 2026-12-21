@@ -1,0 +1,33 @@
+{
+  "candidate": "SUB006B_C3_EXP011",
+  "a": [
+    1.0,
+    2.8,
+    3.1,
+    1.7,
+    1.1,
+    1.5,
+    2.0
+  ],
+  "b": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "disagreement_vs_sub002_pct": 6.73,
+  "class_distribution": {
+    "dot": 8635,
+    "double": 2185,
+    "extra": 1508,
+    "four": 3145,
+    "single": 7461,
+    "six": 3481,
+    "wicket": 3585
+  },
+  "blend": "0.70*(EXP001+EXP003+EXP005+EXP_B)/4 + 0.20*LR2 + 0.10*NN",
+  "rule": "EXP011"
+}

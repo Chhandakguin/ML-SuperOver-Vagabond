@@ -1,0 +1,10 @@
+{
+  "model": "EXP003_full_2022_2025",
+  "trees": 459,
+  "learning_rate": 0.1199510022997856,
+  "n_train": 256529,
+  "n_features": 90,
+  "feat_s": 4.01,
+  "fit_s": 926.63,
+  "total_s": 935.05
+}
