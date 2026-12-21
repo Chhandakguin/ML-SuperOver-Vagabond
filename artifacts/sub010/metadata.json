@@ -1,0 +1,96 @@
+{
+  "candidate": "SUB010_SUB007_plus_PhaseB_unseen_any_policy",
+  "source_probs": "artifacts/sub007/test_probs_ensemble.csv",
+  "base_rule": "Shrunk50_EXP011_Affine",
+  "unseen_any_test_count": 8473,
+  "unseen_any_test_pct": 28.2433,
+  "classes": [
+    "dot",
+    "double",
+    "extra",
+    "four",
+    "single",
+    "six",
+    "wicket"
+  ],
+  "unseen_log_delta": [
+    -0.056,
+    0.02,
+    0.04,
+    0.08,
+    -0.028,
+    -0.092,
+    -0.016
+  ],
+  "unseen_mult_factor": [
+    0.945539,
+    1.020201,
+    1.040811,
+    1.083287,
+    0.972388,
+    0.912105,
+    0.984127
+  ],
+  "fold_deltas": [
+    [
+      -0.04,
+      0.0,
+      0.04,
+      0.08,
+      -0.04,
+      -0.08,
+      0.0
+    ],
+    [
+      -0.04,
+      0.02,
+      0.04,
+      0.06,
+      -0.04,
+      -0.12,
+      0.02
+    ],
+    [
+      -0.1,
+      0.06,
+      0.04,
+      0.08,
+      0.0,
+      -0.08,
+      -0.04
+    ],
+    [
+      -0.06,
+      0.02,
+      0.04,
+      0.1,
+      0.0,
+      -0.08,
+      -0.06
+    ],
+    [
+      -0.04,
+      0.0,
+      0.04,
+      0.08,
+      -0.06,
+      -0.1,
+      0.0
+    ]
+  ],
+  "disagreement_pct": {
+    "vs_sub007": 1.0967,
+    "vs_sub006": 2.4067,
+    "vs_sub002": 8.7433
+  },
+  "class_distribution": {
+    "dot": 8639,
+    "double": 2378,
+    "extra": 1553,
+    "four": 3194,
+    "single": 7358,
+    "six": 3412,
+    "wicket": 3466
+  },
+  "runtime_s": 1.76
+}

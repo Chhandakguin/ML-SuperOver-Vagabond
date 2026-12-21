@@ -810,5 +810,17 @@
 - **Blends with `SUB006`:**
   - `SUB006_90_plus_10_HierNN`: **`LL = 1.296114`** (`testW = 1.284212`), `EXP002 F1 = 0.423015` (`+0.000232`), `EXP011 F1 = 0.426007` (`+0.000866`), **`Shr50 F1 = 0.426567`** (`+0.000804`, `P(>SUB006)=0.955`, `testW_Shr50 = 0.431040`), `dbl_PR 0.191402`, `ext_PR 0.260199` (per-class vs `SUB006`: `wicket +0.0035`, `double +0.0022`, `four +0.0009`, `dot +0.0001`, `extra +0.0001`, `six -0.0004`, `single -0.0008`).
   - `SUB006_85_plus_15_HierBlend` (`7.5% HierLR + 7.5% HierNN`): `LL = 1.295635` (`testW = 1.283759`), `Shr50 F1 = 0.426360` (`+0.000598`, `P=0.859`).
-- **Refit Decision:** Modest ensemble gain (`+0.00080` F1 / `-0.00123` LL) does not trigger automatic refitting; `SUB006` preserved intact (`~90s` full-data refit estimated if `SUB006 + 10% HierNN_135` is approved).
+- **Refit Decision:** Modest ensemble gain (`+0.00080` F1 / `-0.00123` LL) does not trigger automatic refitting; `SUB006` preserved intact (`~90s` full-data refit estimated if `SUB006 + 10% HierNN_135` is approved). Later approved as **`SUB007`** (`src/prepare_sub007_hier_nn.py`, `71.55s` full `2022–2025` refit, `1.75%` disagreement vs `SUB006`).
 - **Artifacts:** `artifacts/exp020/val_probs.csv`, `artifacts/exp020/metrics.json`.
+
+---
+
+## EXP021 — Adaptive Macro-F1 Decision Policy & `SUB010` (`2024` & `2025`, Zero Retraining)
+- **Date:** 2026-12-21
+- **Scripts:** `src/exp021_adaptive_policy.py` (`35.38s` < `300s` limit), `src/prepare_sub010_adaptive.py` (`1.76s`)
+- **Phase A (Combined Residual Corrections `Z` without intercept):** Jointly modeled `rrr_le6`, `runs_req_eq1`, `ex1_st0`, `ex1_st0_dew`, `ex2_st0`, `ex4p_st1`, `prev_3_last`, `to_threes_gt0`, `bb_le2_tow2p_bw2p`, `bb_ge3_tow1_bw2p`, `bb_1_2_tow0`. On `SUB008` cross-season (`l2=1500`): `24→25` improved LL `1.3025→1.3023` and F1 `0.421221→0.421441`, `25→24` dropped F1 slightly `0.420548→0.420480`. Inside `2025` 5-fold match OOF on `SUB007`, LogLoss nudged `1.296114→1.295917` with `+0.000070` F1 (`P=0.663`) — marginal.
+- **Phase B (Context-Dependent Global Macro-F1 Policy):** Evaluated 4 single-regime perturbations regularized toward base rules (`reg=0.015`):
+  - `unseen_any`: **consistent across every split** (`SUB008 24→25 +0.000510`, `25→24 +0.000274`; **`SUB007 25-OOF +0.001014`, `P(>SUB007)=0.995`, `P(>SUB006)=0.999`**, `testW_F1 0.431040→0.431988`), raising `double` (`+0.0033`), `extra` (`+0.0019`), `four` (`+0.0052`). Mean 5-fold `unseen_any` log-deltas `[dot, double, extra, four, single, six, wicket] = [-0.056, +0.020, +0.040, +0.080, -0.028, -0.092, -0.016]`.
+  - Rejected `ex_or_wkt_pressure` (`25→24 -0.000404`, `25-OOF -0.000655`) and `rrr_easy_le6` (`24→25 -0.000036`, `25→24 -0.000238`); `bat_new_le2` was tiny (`+0.000139`, `P=0.873`).
+- **Selected Candidate (`SUB010`):** **`SUB007 + PhaseB_unseen_any`** (`2025 Macro-F1 = 0.427581` [`+0.001819` vs `SUB006`, 95% CI `[+0.00071, +0.00297]`, `P=0.999`], `testW_F1 = 0.431988`, `LL = 1.296114`; `1.10%` disagreement vs `SUB007`, `2.41%` vs `SUB006`, `8.74%` vs `SUB002`).
+- **Artifacts:** `artifacts/exp021/results.json`, `artifacts/sub010/submission.csv`, `artifacts/sub010/metadata.json`.
