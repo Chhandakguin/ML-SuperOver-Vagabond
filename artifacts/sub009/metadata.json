@@ -1,0 +1,49 @@
+{
+  "candidate": "SUB009_SUB006_probs_EXP002_rule",
+  "source_probs": "artifacts/sub006/test_probs_ensemble.csv",
+  "decision_rule": "inv_freq_alpha_0.6",
+  "classes": [
+    "dot",
+    "double",
+    "extra",
+    "four",
+    "single",
+    "six",
+    "wicket"
+  ],
+  "multipliers": {
+    "dot": 1.0,
+    "double": 2.609272,
+    "extra": 3.192149,
+    "four": 1.86276,
+    "single": 1.065755,
+    "six": 1.775422,
+    "wicket": 2.26132
+  },
+  "prob_checks": {
+    "min_sum": 0.9999999999999996,
+    "max_sum": 1.0000000000000004
+  },
+  "verification": {
+    "rows": 30000,
+    "columns_match_sample": true,
+    "ids_match_test_and_sample": true,
+    "duplicate_ids": 0,
+    "nulls": 0,
+    "valid_labels": true
+  },
+  "disagreement_pct": {
+    "vs_sub006": 5.9167,
+    "vs_sub010": 6.2967
+  },
+  "class_distribution": {
+    "dot": 8350,
+    "double": 1840,
+    "extra": 1550,
+    "four": 3411,
+    "single": 6936,
+    "six": 3912,
+    "wicket": 4001
+  },
+  "runtime_s": 0.122
+}
