@@ -1,0 +1,134 @@
+{
+  "submission": "SUB001",
+  "source_experiments": [
+    "EXP001",
+    "EXP002"
+  ],
+  "train_seasons": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "n_train": 256529,
+  "n_test": 30000,
+  "n_features": 74,
+  "cat_features": [
+    "league",
+    "venue_id",
+    "pitch",
+    "batting_team",
+    "bowling_team",
+    "batter_id",
+    "non_striker_id",
+    "bowler_id",
+    "field_plan",
+    "prev_ball",
+    "this_over_last",
+    "batter_role",
+    "batter_bat_hand",
+    "batter_bowl_style",
+    "non_striker_role",
+    "non_striker_bat_hand",
+    "non_striker_bowl_style",
+    "bowler_role",
+    "bowler_bat_hand",
+    "bowler_bowl_style"
+  ],
+  "fixed_trees": 610,
+  "learning_rate": 0.1199510023,
+  "seed": 42,
+  "decision_rule": "inv_freq_alpha_0.6",
+  "multipliers": {
+    "dot": 1.0,
+    "double": 2.609272,
+    "extra": 3.192149,
+    "four": 1.86276,
+    "single": 1.065755,
+    "six": 1.775422,
+    "wicket": 2.26132
+  },
+  "verification_checks": {
+    "row_count": 30000,
+    "exact_30000_rows": true,
+    "columns_match_sample": true,
+    "ids_match_test_exact": true,
+    "ids_match_sample_exact": true,
+    "duplicate_ids": 0,
+    "missing_values": 0,
+    "all_labels_valid": true,
+    "prob_sum_min": 0.9999999999999996,
+    "prob_sum_max": 1.0000000000000004
+  },
+  "test_pred_distribution_adjusted": {
+    "dot": {
+      "count": 8081,
+      "pct": 26.9367
+    },
+    "double": {
+      "count": 1955,
+      "pct": 6.5167
+    },
+    "extra": {
+      "count": 1312,
+      "pct": 4.3733
+    },
+    "four": {
+      "count": 3452,
+      "pct": 11.5067
+    },
+    "single": {
+      "count": 7134,
+      "pct": 23.78
+    },
+    "six": {
+      "count": 4133,
+      "pct": 13.7767
+    },
+    "wicket": {
+      "count": 3933,
+      "pct": 13.11
+    }
+  },
+  "test_pred_distribution_argmax": {
+    "dot": {
+      "count": 11400,
+      "pct": 38.0
+    },
+    "double": {
+      "count": 107,
+      "pct": 0.3567
+    },
+    "extra": {
+      "count": 366,
+      "pct": 1.22
+    },
+    "four": {
+      "count": 2343,
+      "pct": 7.81
+    },
+    "single": {
+      "count": 10757,
+      "pct": 35.8567
+    },
+    "six": {
+      "count": 3154,
+      "pct": 10.5133
+    },
+    "wicket": {
+      "count": 1873,
+      "pct": 6.2433
+    }
+  },
+  "runtime_seconds": {
+    "feature_engineering": 0.6,
+    "model_fit": 917.31,
+    "test_predict": 0.05,
+    "total": 920.56
+  },
+  "artifacts": {
+    "model_path": "artifacts\\sub001\\model.cbm",
+    "test_probs_path": "artifacts\\sub001\\test_probs.csv",
+    "submission_path": "artifacts\\sub001\\submission.csv"
+  }
+}

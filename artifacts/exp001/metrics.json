@@ -1,0 +1,655 @@
+{
+  "experiment": "EXP001",
+  "model": "CatBoostClassifier",
+  "seed": 42,
+  "train_seasons": [
+    2022,
+    2023,
+    2024
+  ],
+  "val_season": 2025,
+  "n_train": 192201,
+  "n_val": 64328,
+  "n_features": 74,
+  "cat_features": [
+    "league",
+    "venue_id",
+    "pitch",
+    "batting_team",
+    "bowling_team",
+    "batter_id",
+    "non_striker_id",
+    "bowler_id",
+    "field_plan",
+    "prev_ball",
+    "this_over_last",
+    "batter_role",
+    "batter_bat_hand",
+    "batter_bowl_style",
+    "non_striker_role",
+    "non_striker_bat_hand",
+    "non_striker_bowl_style",
+    "bowler_role",
+    "bowler_bat_hand",
+    "bowler_bowl_style"
+  ],
+  "feature_names": [
+    "league",
+    "venue_id",
+    "pitch",
+    "dew",
+    "temperature_c",
+    "humidity",
+    "innings",
+    "batting_team",
+    "bowling_team",
+    "over",
+    "ball",
+    "delivery",
+    "score",
+    "wickets",
+    "target",
+    "balls_remaining",
+    "batter_id",
+    "non_striker_id",
+    "bowler_id",
+    "batter_runs",
+    "batter_balls",
+    "non_striker_runs",
+    "non_striker_balls",
+    "bowler_balls",
+    "bowler_runs",
+    "bowler_wickets",
+    "fielders_out",
+    "field_plan",
+    "prev_ball",
+    "batter_role",
+    "batter_bat_hand",
+    "batter_bowl_style",
+    "batter_born",
+    "batter_debut_season",
+    "batter_career_strike_rate",
+    "batter_career_bat_avg",
+    "batter_career_economy",
+    "batter_career_bowl_sr",
+    "non_striker_role",
+    "non_striker_bat_hand",
+    "non_striker_bowl_style",
+    "non_striker_born",
+    "non_striker_debut_season",
+    "non_striker_career_strike_rate",
+    "non_striker_career_bat_avg",
+    "non_striker_career_economy",
+    "non_striker_career_bowl_sr",
+    "bowler_role",
+    "bowler_bat_hand",
+    "bowler_bowl_style",
+    "bowler_born",
+    "bowler_debut_season",
+    "bowler_career_strike_rate",
+    "bowler_career_bat_avg",
+    "bowler_career_economy",
+    "bowler_career_bowl_sr",
+    "boundary_m",
+    "altitude_m",
+    "dew_prone",
+    "runs_required",
+    "required_run_rate",
+    "batter_innings_sr",
+    "this_over_len",
+    "this_over_dots",
+    "this_over_ones",
+    "this_over_twos",
+    "this_over_threes",
+    "this_over_fours",
+    "this_over_sixes",
+    "this_over_wickets",
+    "this_over_extras",
+    "this_over_runs",
+    "this_over_boundaries",
+    "this_over_last"
+  ],
+  "best_iteration": 609,
+  "tree_count": 610,
+  "classes": [
+    "dot",
+    "double",
+    "extra",
+    "four",
+    "single",
+    "six",
+    "wicket"
+  ],
+  "val_macro_f1": 0.3764021802308532,
+  "val_accuracy": 0.5057517721676409,
+  "val_multiclass_log_loss": 1.3155909820916332,
+  "classification_report": {
+    "dot": {
+      "precision": 0.5517255512746947,
+      "recall": 0.680535894843276,
+      "f1-score": 0.6093983430666847,
+      "support": 19780.0
+    },
+    "double": {
+      "precision": 0.34662576687116564,
+      "recall": 0.02748722938457796,
+      "f1-score": 0.05093531665539779,
+      "support": 4111.0
+    },
+    "extra": {
+      "precision": 0.4439511653718091,
+      "recall": 0.1387443635102324,
+      "f1-score": 0.21141649048625794,
+      "support": 2883.0
+    },
+    "four": {
+      "precision": 0.4564169139465875,
+      "recall": 0.33252263207674637,
+      "f1-score": 0.38474165559290235,
+      "support": 7401.0
+    },
+    "single": {
+      "precision": 0.48106808620245556,
+      "recall": 0.6241853729181752,
+      "f1-score": 0.5433607292651587,
+      "support": 17953.0
+    },
+    "six": {
+      "precision": 0.4817498658078368,
+      "recall": 0.496130458817026,
+      "f1-score": 0.4888344226579521,
+      "support": 7236.0
+    },
+    "wicket": {
+      "precision": 0.5079922027290449,
+      "recall": 0.26248992747784045,
+      "f1-score": 0.3461283038916191,
+      "support": 4964.0
+    },
+    "accuracy": 0.5057517721676409,
+    "macro avg": {
+      "precision": 0.4670756503147992,
+      "recall": 0.36601369700398206,
+      "f1-score": 0.3764021802308532,
+      "support": 64328.0
+    },
+    "weighted avg": {
+      "precision": 0.4918572533987007,
+      "recall": 0.5057517721676409,
+      "f1-score": 0.47771768130693704,
+      "support": 64328.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      13461,
+      31,
+      150,
+      696,
+      3705,
+      1047,
+      690
+    ],
+    [
+      1105,
+      113,
+      50,
+      259,
+      2314,
+      200,
+      70
+    ],
+    [
+      867,
+      21,
+      400,
+      283,
+      946,
+      316,
+      50
+    ],
+    [
+      1483,
+      37,
+      75,
+      2461,
+      2459,
+      790,
+      96
+    ],
+    [
+      4089,
+      99,
+      140,
+      981,
+      11206,
+      1201,
+      237
+    ],
+    [
+      1231,
+      14,
+      53,
+      536,
+      1693,
+      3590,
+      119
+    ],
+    [
+      2162,
+      11,
+      33,
+      176,
+      971,
+      308,
+      1303
+    ]
+  ],
+  "predicted_class_counts": {
+    "dot": 24398,
+    "double": 326,
+    "extra": 901,
+    "four": 5392,
+    "single": 23294,
+    "six": 7452,
+    "wicket": 2565
+  },
+  "predicted_class_pcts": {
+    "dot": 37.9275,
+    "double": 0.5068,
+    "extra": 1.4006,
+    "four": 8.382,
+    "single": 36.2113,
+    "six": 11.5844,
+    "wicket": 3.9874
+  },
+  "true_class_counts": {
+    "dot": 19780,
+    "double": 4111,
+    "extra": 2883,
+    "four": 7401,
+    "single": 17953,
+    "six": 7236,
+    "wicket": 4964
+  },
+  "true_class_pcts": {
+    "dot": 30.7487,
+    "double": 6.3907,
+    "extra": 4.4817,
+    "four": 11.5051,
+    "single": 27.9085,
+    "six": 11.2486,
+    "wicket": 7.7167
+  },
+  "one_per_match_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "one_per_match_macro_f1s": [
+    0.3822147936528248,
+    0.37607250632022965,
+    0.36854170475208864,
+    0.39793359472490003,
+    0.3923765453212519,
+    0.39563972572482325,
+    0.37569522334339844,
+    0.4095685842061701,
+    0.37937738711254176,
+    0.3671266221896165,
+    0.376787996638796,
+    0.3616681670953036,
+    0.37642239410912776,
+    0.41363371073120236,
+    0.3846225658207656,
+    0.37018641440237027,
+    0.3770622544971234,
+    0.36776851259774335,
+    0.367602409077825,
+    0.3499121458238087
+  ],
+  "one_per_match_mean_macro_f1": 0.37951066290709556,
+  "one_per_match_std_macro_f1": 0.015812160189715166,
+  "one_per_match_min_macro_f1": 0.3499121458238087,
+  "one_per_match_max_macro_f1": 0.41363371073120236,
+  "feature_importance": [
+    {
+      "feature": "batter_id",
+      "importance": 17.10866775809287
+    },
+    {
+      "feature": "bowler_id",
+      "importance": 12.115297755137185
+    },
+    {
+      "feature": "required_run_rate",
+      "importance": 6.154309626582753
+    },
+    {
+      "feature": "batter_career_strike_rate",
+      "importance": 4.410417816972127
+    },
+    {
+      "feature": "batter_innings_sr",
+      "importance": 4.313516341279364
+    },
+    {
+      "feature": "venue_id",
+      "importance": 3.957560034202568
+    },
+    {
+      "feature": "batter_balls",
+      "importance": 3.3103136874164414
+    },
+    {
+      "feature": "boundary_m",
+      "importance": 3.2442658655662466
+    },
+    {
+      "feature": "prev_ball",
+      "importance": 3.22499195332441
+    },
+    {
+      "feature": "batter_runs",
+      "importance": 3.0437528293500646
+    },
+    {
+      "feature": "pitch",
+      "importance": 3.0127752510626156
+    },
+    {
+      "feature": "field_plan",
+      "importance": 2.965104977993097
+    },
+    {
+      "feature": "this_over_last",
+      "importance": 2.456580323354802
+    },
+    {
+      "feature": "batting_team",
+      "importance": 2.2474399405307626
+    },
+    {
+      "feature": "bowler_career_economy",
+      "importance": 2.0143066550489963
+    },
+    {
+      "feature": "fielders_out",
+      "importance": 1.7454059274833782
+    },
+    {
+      "feature": "this_over_dots",
+      "importance": 1.7030250739575763
+    },
+    {
+      "feature": "target",
+      "importance": 1.4434383784236215
+    },
+    {
+      "feature": "batter_career_bat_avg",
+      "importance": 1.2867713170342112
+    },
+    {
+      "feature": "bowler_career_bowl_sr",
+      "importance": 1.2277146088459094
+    },
+    {
+      "feature": "this_over_sixes",
+      "importance": 0.9970896700314549
+    },
+    {
+      "feature": "runs_required",
+      "importance": 0.9562304395978838
+    },
+    {
+      "feature": "this_over_boundaries",
+      "importance": 0.9488648237339944
+    },
+    {
+      "feature": "this_over_ones",
+      "importance": 0.8783083951214589
+    },
+    {
+      "feature": "bowler_career_bat_avg",
+      "importance": 0.735384230921031
+    },
+    {
+      "feature": "bowler_career_strike_rate",
+      "importance": 0.734675884285099
+    },
+    {
+      "feature": "bowler_bowl_style",
+      "importance": 0.7241745694775102
+    },
+    {
+      "feature": "this_over_runs",
+      "importance": 0.6667679164070297
+    },
+    {
+      "feature": "balls_remaining",
+      "importance": 0.6427467091026008
+    },
+    {
+      "feature": "dew",
+      "importance": 0.5831658449667847
+    },
+    {
+      "feature": "batter_career_bowl_sr",
+      "importance": 0.5648551672379273
+    },
+    {
+      "feature": "batter_role",
+      "importance": 0.5529333934941172
+    },
+    {
+      "feature": "this_over_extras",
+      "importance": 0.5247100514988189
+    },
+    {
+      "feature": "non_striker_career_strike_rate",
+      "importance": 0.5018437402210799
+    },
+    {
+      "feature": "batter_career_economy",
+      "importance": 0.47511595928730177
+    },
+    {
+      "feature": "non_striker_career_bat_avg",
+      "importance": 0.4678928737139059
+    },
+    {
+      "feature": "non_striker_runs",
+      "importance": 0.46082478568093665
+    },
+    {
+      "feature": "batter_born",
+      "importance": 0.4490818502871903
+    },
+    {
+      "feature": "temperature_c",
+      "importance": 0.44423002305126746
+    },
+    {
+      "feature": "score",
+      "importance": 0.4001117943322373
+    },
+    {
+      "feature": "league",
+      "importance": 0.38334666073908075
+    },
+    {
+      "feature": "bowler_debut_season",
+      "importance": 0.3574829386668164
+    },
+    {
+      "feature": "altitude_m",
+      "importance": 0.35061540968438404
+    },
+    {
+      "feature": "humidity",
+      "importance": 0.33310513848895273
+    },
+    {
+      "feature": "batter_debut_season",
+      "importance": 0.3285469431876363
+    },
+    {
+      "feature": "this_over_fours",
+      "importance": 0.3283124015930696
+    },
+    {
+      "feature": "bowler_runs",
+      "importance": 0.3150717013144587
+    },
+    {
+      "feature": "batter_bowl_style",
+      "importance": 0.3072079418512569
+    },
+    {
+      "feature": "bowling_team",
+      "importance": 0.27749114102650546
+    },
+    {
+      "feature": "batter_bat_hand",
+      "importance": 0.2640156495343305
+    },
+    {
+      "feature": "non_striker_career_economy",
+      "importance": 0.2576665118053609
+    },
+    {
+      "feature": "non_striker_balls",
+      "importance": 0.2525727456282046
+    },
+    {
+      "feature": "bowler_born",
+      "importance": 0.24653047892614535
+    },
+    {
+      "feature": "over",
+      "importance": 0.23043850937604549
+    },
+    {
+      "feature": "innings",
+      "importance": 0.22907181349708508
+    },
+    {
+      "feature": "wickets",
+      "importance": 0.2243420765598226
+    },
+    {
+      "feature": "this_over_wickets",
+      "importance": 0.22060637233978672
+    },
+    {
+      "feature": "bowler_balls",
+      "importance": 0.19396948473205075
+    },
+    {
+      "feature": "non_striker_career_bowl_sr",
+      "importance": 0.16639680113267488
+    },
+    {
+      "feature": "this_over_twos",
+      "importance": 0.15648191991485766
+    },
+    {
+      "feature": "non_striker_born",
+      "importance": 0.15076488246435701
+    },
+    {
+      "feature": "bowler_wickets",
+      "importance": 0.1341317755792006
+    },
+    {
+      "feature": "ball",
+      "importance": 0.11082459294954855
+    },
+    {
+      "feature": "this_over_len",
+      "importance": 0.10210452840731657
+    },
+    {
+      "feature": "non_striker_debut_season",
+      "importance": 0.09974618826014743
+    },
+    {
+      "feature": "delivery",
+      "importance": 0.06816660256440572
+    },
+    {
+      "feature": "bowler_role",
+      "importance": 0.06326922763125692
+    },
+    {
+      "feature": "non_striker_bowl_style",
+      "importance": 0.059531800330749375
+    },
+    {
+      "feature": "dew_prone",
+      "importance": 0.04191543178414625
+    },
+    {
+      "feature": "non_striker_role",
+      "importance": 0.041066390777546195
+    },
+    {
+      "feature": "this_over_threes",
+      "importance": 0.010541695144159374
+    },
+    {
+      "feature": "non_striker_id",
+      "importance": 0.0
+    },
+    {
+      "feature": "non_striker_bat_hand",
+      "importance": 0.0
+    },
+    {
+      "feature": "bowler_bat_hand",
+      "importance": 0.0
+    }
+  ],
+  "leakage_checks": {
+    "match_id_overlap_train_val": 0,
+    "id_overlap_train_val": 0,
+    "forbidden_cols_in_X_train": [],
+    "forbidden_cols_in_X_val": [],
+    "train_val_test_feature_schema_parity": true,
+    "this_over_len_equals_delivery_minus_1": true,
+    "preserved_neg_score_train": 71,
+    "preserved_neg_score_val": 4,
+    "preserved_bowler_balls_gt_24_train": 12147,
+    "preserved_bowler_balls_gt_24_val": 4168,
+    "preserved_nan_temp_train": 5726,
+    "preserved_nan_temp_val": 1960,
+    "preserved_nan_target_train": 104766,
+    "preserved_nan_target_val": 35015
+  },
+  "runtime_seconds": {
+    "feature_engineering": 0.63,
+    "model_fit": 595.44,
+    "total": 604.45
+  },
+  "artifacts": {
+    "model_path": "artifacts\\exp001\\model.cbm",
+    "val_probs_path": "artifacts\\exp001\\val_probs.csv"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "experiment": "EXP002",
+  "source_model": "EXP001",
+  "rule_name": "inv_freq_alpha_0.6",
+  "classes": [
+    "dot",
+    "double",
+    "extra",
+    "four",
+    "single",
+    "six",
+    "wicket"
+  ],
+  "multipliers": {
+    "dot": 1.0,
+    "double": 2.609272,
+    "extra": 3.192149,
+    "four": 1.86276,
+    "single": 1.065755,
+    "six": 1.775422,
+    "wicket": 2.26132
+  },
+  "train_priors_2022_2024": {
+    "dot": 0.3085051586620257,
+    "double": 0.062382609871956964,
+    "extra": 0.04457833205862612,
+    "four": 0.10939589284134837,
+    "single": 0.27743872300352235,
+    "six": 0.11851135009703384,
+    "wicket": 0.07918793346548665
+  },
+  "rule_formula": "argmax_c (multipliers[c] * prob[c])"
+}

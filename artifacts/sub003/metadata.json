@@ -1,0 +1,174 @@
+{
+  "submission": "SUB003",
+  "source_probabilities": "artifacts/sub002/test_probs_ensemble.csv",
+  "source_decision_rule": "artifacts/exp011/decision_rule.json",
+  "decision_rule": "shrunk_50_round01",
+  "classes": [
+    "dot",
+    "double",
+    "extra",
+    "four",
+    "single",
+    "six",
+    "wicket"
+  ],
+  "multipliers": {
+    "dot": 1.0,
+    "double": 2.8,
+    "extra": 3.1,
+    "four": 1.7,
+    "single": 1.1,
+    "six": 1.5,
+    "wicket": 2.0
+  },
+  "verification_checks": {
+    "row_count": 30000,
+    "csv_line_count": 30001,
+    "exact_30000_rows": true,
+    "columns_match_sample": true,
+    "ids_match_test_exact": true,
+    "ids_match_sample_exact": true,
+    "ids_match_sub002_exact": true,
+    "duplicate_ids": 0,
+    "missing_values": 0,
+    "all_labels_valid": true,
+    "class_order_exact": true,
+    "all_probs_finite": true,
+    "prob_min_sum": 0.9999999999999996,
+    "prob_max_sum": 1.0000000000000004,
+    "sub002_reproduction_exact": true
+  },
+  "disagreement_vs_sub002": {
+    "count": 1449,
+    "pct": 4.83
+  },
+  "disagreement_vs_sub001": {
+    "count": 3970,
+    "pct": 13.2333
+  },
+  "class_distribution": {
+    "dot": {
+      "sub001_count": 8081,
+      "sub001_pct": 26.9367,
+      "sub002_count": 8441,
+      "sub002_pct": 28.1367,
+      "sub003_count": 8727,
+      "sub003_pct": 29.09,
+      "delta_count_vs_sub002": 286,
+      "delta_pp_vs_sub002": 0.9533
+    },
+    "double": {
+      "sub001_count": 1955,
+      "sub001_pct": 6.5167,
+      "sub002_count": 1904,
+      "sub002_pct": 6.3467,
+      "sub003_count": 2227,
+      "sub003_pct": 7.4233,
+      "delta_count_vs_sub002": 323,
+      "delta_pp_vs_sub002": 1.0767
+    },
+    "extra": {
+      "sub001_count": 1312,
+      "sub001_pct": 4.3733,
+      "sub002_count": 1538,
+      "sub002_pct": 5.1267,
+      "sub003_count": 1537,
+      "sub003_pct": 5.1233,
+      "delta_count_vs_sub002": -1,
+      "delta_pp_vs_sub002": -0.0033
+    },
+    "four": {
+      "sub001_count": 3452,
+      "sub001_pct": 11.5067,
+      "sub002_count": 3408,
+      "sub002_pct": 11.36,
+      "sub003_count": 3146,
+      "sub003_pct": 10.4867,
+      "delta_count_vs_sub002": -262,
+      "delta_pp_vs_sub002": -0.8733
+    },
+    "single": {
+      "sub001_count": 7134,
+      "sub001_pct": 23.78,
+      "sub002_count": 6863,
+      "sub002_pct": 22.8767,
+      "sub003_count": 7346,
+      "sub003_pct": 24.4867,
+      "delta_count_vs_sub002": 483,
+      "delta_pp_vs_sub002": 1.61
+    },
+    "six": {
+      "sub001_count": 4133,
+      "sub001_pct": 13.7767,
+      "sub002_count": 3862,
+      "sub002_pct": 12.8733,
+      "sub003_count": 3434,
+      "sub003_pct": 11.4467,
+      "delta_count_vs_sub002": -428,
+      "delta_pp_vs_sub002": -1.4267
+    },
+    "wicket": {
+      "sub001_count": 3933,
+      "sub001_pct": 13.11,
+      "sub002_count": 3984,
+      "sub002_pct": 13.28,
+      "sub003_count": 3583,
+      "sub003_pct": 11.9433,
+      "delta_count_vs_sub002": -401,
+      "delta_pp_vs_sub002": -1.3367
+    }
+  },
+  "top_transitions_sub002_to_sub003": [
+    {
+      "from": "wicket",
+      "to": "dot",
+      "count": 256
+    },
+    {
+      "from": "six",
+      "to": "single",
+      "count": 223
+    },
+    {
+      "from": "four",
+      "to": "single",
+      "count": 178
+    },
+    {
+      "from": "single",
+      "to": "double",
+      "count": 110
+    },
+    {
+      "from": "six",
+      "to": "dot",
+      "count": 102
+    },
+    {
+      "from": "wicket",
+      "to": "single",
+      "count": 88
+    },
+    {
+      "from": "dot",
+      "to": "single",
+      "count": 77
+    },
+    {
+      "from": "dot",
+      "to": "double",
+      "count": 60
+    },
+    {
+      "from": "four",
+      "to": "double",
+      "count": 59
+    },
+    {
+      "from": "wicket",
+      "to": "double",
+      "count": 51
+    }
+  ],
+  "runtime_seconds": 0.563
+}

@@ -1,0 +1,791 @@
+{
+  "experiment": "EXP014",
+  "phase": "phase1_and_phase2",
+  "n_val_2025": 64328,
+  "n_test_2026": 30000,
+  "n_ctx_only_cols": 45,
+  "n_with_player_cols": 67,
+  "phase1_adversarial_auc": {
+    "lgb_context_only": {
+      "overall_auc": 0.5489790454130913,
+      "folds": [
+        0.5607837309296242,
+        0.5439540203087763,
+        0.5437978855721393,
+        0.5462956441749586,
+        0.5499528492575605
+      ],
+      "brier": 0.21735169299173918
+    },
+    "lgb_with_players": {
+      "overall_auc": 0.6184498901463333,
+      "folds": [
+        0.6247823710726035,
+        0.6287759299554451,
+        0.6192988831882256,
+        0.6204457659618574,
+        0.6003034413952163
+      ],
+      "brier": 0.20797878213208476
+    },
+    "lr_context_only": {
+      "overall_auc": 0.5418878259337562,
+      "folds": [
+        0.559083080788458,
+        0.5367366853175837,
+        0.5494802290630183,
+        0.5270866500829188,
+        0.5388716344035865
+      ]
+    },
+    "lr_with_players": {
+      "overall_auc": 0.5580138140985781,
+      "folds": [
+        0.5659584272282229,
+        0.5533669049839395,
+        0.5726162028399668,
+        0.5526282778814262,
+        0.5462251937080516
+      ]
+    }
+  },
+  "top_features_ctx_only": [
+    {
+      "feature": "temperature_c",
+      "gain": 14156.603549528121
+    },
+    {
+      "feature": "humidity",
+      "gain": 10015.083341693879
+    },
+    {
+      "feature": "boundary_m",
+      "gain": 5107.991778898239
+    },
+    {
+      "feature": "altitude_m",
+      "gain": 4764.2205187797545
+    },
+    {
+      "feature": "pitch",
+      "gain": 3363.6941969871523
+    },
+    {
+      "feature": "wickets",
+      "gain": 3221.0746438980104
+    },
+    {
+      "feature": "target",
+      "gain": 2578.7926186561585
+    },
+    {
+      "feature": "league",
+      "gain": 2418.939929008484
+    },
+    {
+      "feature": "runs_required",
+      "gain": 2075.3517802238466
+    },
+    {
+      "feature": "score",
+      "gain": 1601.008417081833
+    },
+    {
+      "feature": "balls_remaining",
+      "gain": 966.4885437011719
+    },
+    {
+      "feature": "required_run_rate",
+      "gain": 938.2875890254975
+    },
+    {
+      "feature": "dew_prone",
+      "gain": 611.3902843475341
+    },
+    {
+      "feature": "field_plan",
+      "gain": 506.5415725708008
+    },
+    {
+      "feature": "this_over_extras",
+      "gain": 417.02951889038087
+    },
+    {
+      "feature": "over",
+      "gain": 408.6914396286011
+    },
+    {
+      "feature": "batter_balls",
+      "gain": 275.86286330223083
+    },
+    {
+      "feature": "batter_innings_sr",
+      "gain": 252.78579105883836
+    },
+    {
+      "feature": "non_striker_runs",
+      "gain": 243.14369797706604
+    },
+    {
+      "feature": "batter_runs",
+      "gain": 228.04899468421937
+    }
+  ],
+  "top_features_with_players": [
+    {
+      "feature": "temperature_c",
+      "gain": 7930.087244439125
+    },
+    {
+      "feature": "humidity",
+      "gain": 5661.59938287735
+    },
+    {
+      "feature": "bowler_career_strike_rate",
+      "gain": 5508.7547086715695
+    },
+    {
+      "feature": "bowler_career_bowl_sr",
+      "gain": 3973.5760856628417
+    },
+    {
+      "feature": "bowler_career_bat_avg",
+      "gain": 3667.473935317993
+    },
+    {
+      "feature": "bowler_career_economy",
+      "gain": 3414.9790650367736
+    },
+    {
+      "feature": "altitude_m",
+      "gain": 3068.0366287231445
+    },
+    {
+      "feature": "non_striker_career_bat_avg",
+      "gain": 2901.9529458522798
+    },
+    {
+      "feature": "dew_x_bowl_style",
+      "gain": 2737.3727058410645
+    },
+    {
+      "feature": "non_striker_career_strike_rate",
+      "gain": 2701.275043106079
+    },
+    {
+      "feature": "boundary_m",
+      "gain": 2532.6257890224456
+    },
+    {
+      "feature": "batter_career_bat_avg",
+      "gain": 2109.2047532081606
+    },
+    {
+      "feature": "league",
+      "gain": 2017.439452934265
+    },
+    {
+      "feature": "pitch",
+      "gain": 2007.09274559021
+    },
+    {
+      "feature": "wickets",
+      "gain": 1926.0488441467285
+    },
+    {
+      "feature": "batter_career_strike_rate",
+      "gain": 1919.4969576835633
+    },
+    {
+      "feature": "runs_required",
+      "gain": 1765.367286682129
+    },
+    {
+      "feature": "non_striker_career_economy",
+      "gain": 1641.0716316223145
+    },
+    {
+      "feature": "target",
+      "gain": 1548.1673789024353
+    },
+    {
+      "feature": "score",
+      "gain": 1097.3908383846283
+    }
+  ],
+  "dominant_shifts_2025_vs_2026": {
+    "innings_2_pct": {
+      "val_2025": 45.56802636487999,
+      "test_2026": 49.68,
+      "diff": 4.111973635120009
+    },
+    "over_16_pct": {
+      "val_2025": 22.4552294490735,
+      "test_2026": 25.466666666666665,
+      "diff": 3.0114372175931656
+    },
+    "over_20_pct": {
+      "val_2025": 15.753637607262776,
+      "test_2026": 14.383333333333335,
+      "diff": -1.3703042739294418
+    },
+    "ball_1_pct": {
+      "val_2025": 17.402997139659245,
+      "test_2026": 17.763333333333335,
+      "diff": 0.3603361936740903
+    },
+    "prev_ball_W_pct": {
+      "val_2025": 6.768436761596816,
+      "test_2026": 8.896666666666667,
+      "diff": 2.1282299050698503
+    },
+    "batter_balls_0_pct": {
+      "val_2025": 6.843054346474318,
+      "test_2026": 8.943333333333333,
+      "diff": 2.1002789868590153
+    },
+    "batter_balls_lt3_pct": {
+      "val_2025": 15.49558512622808,
+      "test_2026": 18.94,
+      "diff": 3.4444148737719207
+    },
+    "bowler_balls_0_pct": {
+      "val_2025": 3.060875512995896,
+      "test_2026": 3.216666666666667,
+      "diff": 0.15579115367077057
+    },
+    "dew_1_pct": {
+      "val_2025": 13.63791816938192,
+      "test_2026": 13.469999999999999,
+      "diff": -0.16791816938192028
+    },
+    "mean_wickets": {
+      "val_2025": 4.0668138291257305,
+      "test_2026": 4.3026,
+      "diff": 0.23578617087426945
+    },
+    "mean_balls_remaining": {
+      "val_2025": 16.53447954234548,
+      "test_2026": 17.237133333333333,
+      "diff": 0.7026537909878527
+    },
+    "mean_target": {
+      "val_2025": 152.6055674956504,
+      "test_2026": 151.8714439076758,
+      "diff": -0.734123587974608
+    },
+    "mean_batter_career_sr": {
+      "val_2025": 133.09654116403433,
+      "test_2026": 132.24575333333334,
+      "diff": -0.8507878307009946
+    },
+    "mean_bowler_career_econ": {
+      "val_2025": 7.945381637855988,
+      "test_2026": 7.948696,
+      "diff": 0.0033143621440121507
+    }
+  },
+  "weight_diagnostics": {
+    "unweighted": {
+      "n": 64328,
+      "ess": 64328.0,
+      "ess_pct": 100.0,
+      "min": 1.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "p95": 1.0,
+      "p99": 1.0,
+      "max": 1.0,
+      "class_support": {
+        "dot": {
+          "raw_n": 19780,
+          "raw_pct": 30.749,
+          "weighted_n": 19780.0,
+          "weighted_pct": 30.749
+        },
+        "double": {
+          "raw_n": 4111,
+          "raw_pct": 6.391,
+          "weighted_n": 4111.0,
+          "weighted_pct": 6.391
+        },
+        "extra": {
+          "raw_n": 2883,
+          "raw_pct": 4.482,
+          "weighted_n": 2883.0,
+          "weighted_pct": 4.482
+        },
+        "four": {
+          "raw_n": 7401,
+          "raw_pct": 11.505,
+          "weighted_n": 7401.0,
+          "weighted_pct": 11.505
+        },
+        "single": {
+          "raw_n": 17953,
+          "raw_pct": 27.909,
+          "weighted_n": 17953.0,
+          "weighted_pct": 27.909
+        },
+        "six": {
+          "raw_n": 7236,
+          "raw_pct": 11.249,
+          "weighted_n": 7236.0,
+          "weighted_pct": 11.249
+        },
+        "wicket": {
+          "raw_n": 4964,
+          "raw_pct": 7.717,
+          "weighted_n": 4964.0,
+          "weighted_pct": 7.717
+        }
+      }
+    },
+    "equal_match": {
+      "n": 64328,
+      "ess": 62590.9,
+      "ess_pct": 97.3,
+      "min": 0.6581,
+      "p05": 0.8475,
+      "median": 0.9481,
+      "p95": 1.3318,
+      "p99": 1.5538,
+      "max": 2.5426,
+      "class_support": {
+        "dot": {
+          "raw_n": 19780,
+          "raw_pct": 30.749,
+          "weighted_n": 19813.3,
+          "weighted_pct": 30.8
+        },
+        "double": {
+          "raw_n": 4111,
+          "raw_pct": 6.391,
+          "weighted_n": 4046.3,
+          "weighted_pct": 6.29
+        },
+        "extra": {
+          "raw_n": 2883,
+          "raw_pct": 4.482,
+          "weighted_n": 2734.0,
+          "weighted_pct": 4.25
+        },
+        "four": {
+          "raw_n": 7401,
+          "raw_pct": 11.505,
+          "weighted_n": 7373.4,
+          "weighted_pct": 11.462
+        },
+        "single": {
+          "raw_n": 17953,
+          "raw_pct": 27.909,
+          "weighted_n": 17820.6,
+          "weighted_pct": 27.703
+        },
+        "six": {
+          "raw_n": 7236,
+          "raw_pct": 11.249,
+          "weighted_n": 7243.6,
+          "weighted_pct": 11.26
+        },
+        "wicket": {
+          "raw_n": 4964,
+          "raw_pct": 7.717,
+          "weighted_n": 5296.8,
+          "weighted_pct": 8.234
+        }
+      }
+    },
+    "ctx_lgb_clip_0.2_5": {
+      "n": 64328,
+      "ess": 53249.9,
+      "ess_pct": 82.78,
+      "min": 0.4235,
+      "p05": 0.6326,
+      "median": 0.882,
+      "p95": 1.7503,
+      "p99": 3.2087,
+      "max": 4.3552,
+      "class_support": {
+        "dot": {
+          "raw_n": 19780,
+          "raw_pct": 30.749,
+          "weighted_n": 20348.4,
+          "weighted_pct": 31.632
+        },
+        "double": {
+          "raw_n": 4111,
+          "raw_pct": 6.391,
+          "weighted_n": 3940.3,
+          "weighted_pct": 6.125
+        },
+        "extra": {
+          "raw_n": 2883,
+          "raw_pct": 4.482,
+          "weighted_n": 2834.6,
+          "weighted_pct": 4.407
+        },
+        "four": {
+          "raw_n": 7401,
+          "raw_pct": 11.505,
+          "weighted_n": 7024.2,
+          "weighted_pct": 10.919
+        },
+        "single": {
+          "raw_n": 17953,
+          "raw_pct": 27.909,
+          "weighted_n": 17454.2,
+          "weighted_pct": 27.133
+        },
+        "six": {
+          "raw_n": 7236,
+          "raw_pct": 11.249,
+          "weighted_n": 7016.0,
+          "weighted_pct": 10.907
+        },
+        "wicket": {
+          "raw_n": 4964,
+          "raw_pct": 7.717,
+          "weighted_n": 5710.2,
+          "weighted_pct": 8.877
+        }
+      }
+    },
+    "ctx_lgb_clip_0.1_10": {
+      "n": 64328,
+      "ess": 51897.6,
+      "ess_pct": 80.68,
+      "min": 0.4218,
+      "p05": 0.6302,
+      "median": 0.8786,
+      "p95": 1.7436,
+      "p99": 3.1964,
+      "max": 8.2631,
+      "class_support": {
+        "dot": {
+          "raw_n": 19780,
+          "raw_pct": 30.749,
+          "weighted_n": 20347.8,
+          "weighted_pct": 31.631
+        },
+        "double": {
+          "raw_n": 4111,
+          "raw_pct": 6.391,
+          "weighted_n": 3938.4,
+          "weighted_pct": 6.122
+        },
+        "extra": {
+          "raw_n": 2883,
+          "raw_pct": 4.482,
+          "weighted_n": 2827.3,
+          "weighted_pct": 4.395
+        },
+        "four": {
+          "raw_n": 7401,
+          "raw_pct": 11.505,
+          "weighted_n": 7026.6,
+          "weighted_pct": 10.923
+        },
+        "single": {
+          "raw_n": 17953,
+          "raw_pct": 27.909,
+          "weighted_n": 17463.3,
+          "weighted_pct": 27.147
+        },
+        "six": {
+          "raw_n": 7236,
+          "raw_pct": 11.249,
+          "weighted_n": 7013.2,
+          "weighted_pct": 10.902
+        },
+        "wicket": {
+          "raw_n": 4964,
+          "raw_pct": 7.717,
+          "weighted_n": 5711.3,
+          "weighted_pct": 8.878
+        }
+      }
+    },
+    "wp_lgb_clip_0.2_5": {
+      "n": 64328,
+      "ess": 54998.9,
+      "ess_pct": 85.5,
+      "min": 0.3185,
+      "p05": 0.6341,
+      "median": 0.895,
+      "p95": 1.6926,
+      "p99": 2.7179,
+      "max": 4.6524,
+      "class_support": {
+        "dot": {
+          "raw_n": 19780,
+          "raw_pct": 30.749,
+          "weighted_n": 20245.1,
+          "weighted_pct": 31.472
+        },
+        "double": {
+          "raw_n": 4111,
+          "raw_pct": 6.391,
+          "weighted_n": 3942.2,
+          "weighted_pct": 6.128
+        },
+        "extra": {
+          "raw_n": 2883,
+          "raw_pct": 4.482,
+          "weighted_n": 2821.2,
+          "weighted_pct": 4.386
+        },
+        "four": {
+          "raw_n": 7401,
+          "raw_pct": 11.505,
+          "weighted_n": 7083.0,
+          "weighted_pct": 11.011
+        },
+        "single": {
+          "raw_n": 17953,
+          "raw_pct": 27.909,
+          "weighted_n": 17378.4,
+          "weighted_pct": 27.015
+        },
+        "six": {
+          "raw_n": 7236,
+          "raw_pct": 11.249,
+          "weighted_n": 7081.4,
+          "weighted_pct": 11.008
+        },
+        "wicket": {
+          "raw_n": 4964,
+          "raw_pct": 7.717,
+          "weighted_n": 5776.7,
+          "weighted_pct": 8.98
+        }
+      }
+    },
+    "ctx_lr_clip_0.2_5": {
+      "n": 64328,
+      "ess": 60767.2,
+      "ess_pct": 94.46,
+      "min": 0.1974,
+      "p05": 0.6782,
+      "median": 0.9663,
+      "p95": 1.4353,
+      "p99": 1.7574,
+      "max": 3.5076,
+      "class_support": {
+        "dot": {
+          "raw_n": 19780,
+          "raw_pct": 30.749,
+          "weighted_n": 20462.1,
+          "weighted_pct": 31.809
+        },
+        "double": {
+          "raw_n": 4111,
+          "raw_pct": 6.391,
+          "weighted_n": 4023.0,
+          "weighted_pct": 6.254
+        },
+        "extra": {
+          "raw_n": 2883,
+          "raw_pct": 4.482,
+          "weighted_n": 2669.5,
+          "weighted_pct": 4.15
+        },
+        "four": {
+          "raw_n": 7401,
+          "raw_pct": 11.505,
+          "weighted_n": 6984.5,
+          "weighted_pct": 10.858
+        },
+        "single": {
+          "raw_n": 17953,
+          "raw_pct": 27.909,
+          "weighted_n": 17414.1,
+          "weighted_pct": 27.071
+        },
+        "six": {
+          "raw_n": 7236,
+          "raw_pct": 11.249,
+          "weighted_n": 7026.9,
+          "weighted_pct": 10.924
+        },
+        "wicket": {
+          "raw_n": 4964,
+          "raw_pct": 7.717,
+          "weighted_n": 5747.8,
+          "weighted_pct": 8.935
+        }
+      }
+    }
+  },
+  "weight_correlations": {
+    "ctx_lgb_vs_wp_lgb": 0.7423455776669549,
+    "ctx_lgb_vs_ctx_lr": 0.41471321677060297,
+    "ctx_lgb_vs_equal_match": 0.17723107281858727
+  },
+  "weighted_eval_2025": [
+    {
+      "weight_scheme": "unweighted",
+      "ess_pct": 100.0,
+      "SUB001_cfg_F1": 0.41519433355443186,
+      "SUB001_cfg_LL": 1.3155909820916332,
+      "SUB002_cfg_F1": 0.42001934665937707,
+      "SUB002_cfg_LL": 1.3039706533873014,
+      "SUB003_cfg_F1": 0.42222016016928354,
+      "SUB002_minus_001_F1": 0.004825013104945208,
+      "SUB003_minus_002_F1": 0.002200813509906474
+    },
+    {
+      "weight_scheme": "equal_match",
+      "ess_pct": 97.3,
+      "SUB001_cfg_F1": 0.4157304175847417,
+      "SUB001_cfg_LL": 1.3115611825909268,
+      "SUB002_cfg_F1": 0.420735620481897,
+      "SUB002_cfg_LL": 1.299971862705346,
+      "SUB003_cfg_F1": 0.4230758170695495,
+      "SUB002_minus_001_F1": 0.005005202897155281,
+      "SUB003_minus_002_F1": 0.002340196587652499
+    },
+    {
+      "weight_scheme": "ctx_lgb_clip_0.2_5",
+      "ess_pct": 82.78,
+      "SUB001_cfg_F1": 0.418930095700195,
+      "SUB001_cfg_LL": 1.303699451813026,
+      "SUB002_cfg_F1": 0.42402719935585587,
+      "SUB002_cfg_LL": 1.2921405888527104,
+      "SUB003_cfg_F1": 0.42703728172423927,
+      "SUB002_minus_001_F1": 0.005097103655660851,
+      "SUB003_minus_002_F1": 0.0030100823683834044
+    },
+    {
+      "weight_scheme": "ctx_lgb_clip_0.1_10",
+      "ess_pct": 80.68,
+      "SUB001_cfg_F1": 0.4191387569180639,
+      "SUB001_cfg_LL": 1.3032747139472225,
+      "SUB002_cfg_F1": 0.42433254255812614,
+      "SUB002_cfg_LL": 1.2916480238812682,
+      "SUB003_cfg_F1": 0.4273270581736662,
+      "SUB002_minus_001_F1": 0.005193785640062232,
+      "SUB003_minus_002_F1": 0.0029945156155400388
+    },
+    {
+      "weight_scheme": "wp_lgb_clip_0.2_5",
+      "ess_pct": 85.5,
+      "SUB001_cfg_F1": 0.41871750202514624,
+      "SUB001_cfg_LL": 1.3050334164104342,
+      "SUB002_cfg_F1": 0.4242460670259553,
+      "SUB002_cfg_LL": 1.293121890922676,
+      "SUB003_cfg_F1": 0.42712427130809877,
+      "SUB002_minus_001_F1": 0.00552856500080906,
+      "SUB003_minus_002_F1": 0.0028782042821434706
+    },
+    {
+      "weight_scheme": "ctx_lr_clip_0.2_5",
+      "ess_pct": 94.46,
+      "SUB001_cfg_F1": 0.41551914695211567,
+      "SUB001_cfg_LL": 1.3044896442152543,
+      "SUB002_cfg_F1": 0.42015965749438605,
+      "SUB002_cfg_LL": 1.2927525872831753,
+      "SUB003_cfg_F1": 0.42275235975868564,
+      "SUB002_minus_001_F1": 0.004640510542270382,
+      "SUB003_minus_002_F1": 0.0025927022642995845
+    }
+  ],
+  "runtime_seconds": 80.89,
+  "phase3_source_target_diagnostics": {
+    "22_23_to_2024": {
+      "auc": 0.4830026466943,
+      "ess_pct": 84.0597654048452
+    },
+    "22_23_to_test": {
+      "auc": 0.5549917122566044,
+      "ess_pct": 87.7245394431913
+    },
+    "22_24_to_test": {
+      "auc": 0.5530491279962123,
+      "ess_pct": 90.06483194601377
+    },
+    "2024_to_test": {
+      "auc": 0.5193814646874577,
+      "ess_pct": 86.90061178979396
+    },
+    "2025_to_test": {
+      "auc": 0.5489790454130913,
+      "ess_pct": 82.7786895774658
+    }
+  },
+  "phase3_lgb_2024": [
+    {
+      "unw_ll": 1.355571145138485,
+      "unw_f1_002": 0.3950439687680437,
+      "unw_f1_011": 0.39540784826211267,
+      "eq_match_ll": 1.3501477820751153,
+      "eq_match_f1_011": 0.39742339476486166,
+      "test_like_ll": 1.3502218162239057,
+      "test_like_f1_011": 0.3991776123981547,
+      "train_weight": "unweighted"
+    },
+    {
+      "unw_ll": 1.3575274319183912,
+      "unw_f1_002": 0.39460320150414846,
+      "unw_f1_011": 0.39559058819224097,
+      "eq_match_ll": 1.35220719370739,
+      "eq_match_f1_011": 0.39757111544568696,
+      "test_like_ll": 1.3531347971712548,
+      "test_like_f1_011": 0.39858425653001955,
+      "train_weight": "equal_match"
+    },
+    {
+      "unw_ll": 1.3617430459882522,
+      "unw_f1_002": 0.39470985568300393,
+      "unw_f1_011": 0.3960705578932173,
+      "eq_match_ll": 1.3563330931729731,
+      "eq_match_f1_011": 0.39798779813867263,
+      "test_like_ll": 1.3570123542947523,
+      "test_like_f1_011": 0.39984854132359526,
+      "train_weight": "adv_22_23_to_2024"
+    },
+    {
+      "unw_ll": 1.3592192795631668,
+      "unw_f1_002": 0.39506118766175474,
+      "unw_f1_011": 0.3956700405943777,
+      "eq_match_ll": 1.3539516071637152,
+      "eq_match_f1_011": 0.39761520427936353,
+      "test_like_ll": 1.3556834750186728,
+      "test_like_f1_011": 0.3991435924381067,
+      "train_weight": "adv_22_23_to_test"
+    }
+  ],
+  "phase3_lgb_2025": [
+    {
+      "unw_ll": 1.3583686699168962,
+      "unw_f1_002": 0.39773560652454243,
+      "unw_f1_011": 0.39896130482933945,
+      "eq_match_ll": 1.3537344203493553,
+      "eq_match_f1_011": 0.39995729255139384,
+      "test_like_ll": 1.3461595214418811,
+      "test_like_f1_011": 0.4023835113867108,
+      "train_weight": "unweighted"
+    },
+    {
+      "unw_ll": 1.3595048671807155,
+      "unw_f1_002": 0.39817673108391055,
+      "unw_f1_011": 0.39932720416451367,
+      "eq_match_ll": 1.354980683205651,
+      "eq_match_f1_011": 0.40029684273103794,
+      "test_like_ll": 1.3480971692646766,
+      "test_like_f1_011": 0.40282679204200367,
+      "train_weight": "equal_match"
+    },
+    {
+      "unw_ll": 1.3608876669480923,
+      "unw_f1_002": 0.39555724610675513,
+      "unw_f1_011": 0.3974339379828579,
+      "eq_match_ll": 1.3567359818624227,
+      "eq_match_f1_011": 0.39830575288112896,
+      "test_like_ll": 1.3498030532754839,
+      "test_like_f1_011": 0.40089642193034686,
+      "train_weight": "adv_22_24_to_test"
+    }
+  ],
+  "phase3_runtime_seconds": 377.12
+}

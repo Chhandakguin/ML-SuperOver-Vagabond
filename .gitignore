@@ -1,0 +1,45 @@
+# Datasets and archives
+ml-super-over-dataset/
+*.zip
+*.tar.gz
+
+# Large model binaries, probability dumps, and training logs
+*.cbm
+*.tfevents
+catboost_info/
+cb*_info/
+artifacts/**/catboost_info/
+artifacts/**/cb*_info/
+artifacts/**/val*.csv
+artifacts/**/test_probs*.csv
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets and local environment files
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*secret*
+
+# Logs, OS, and editor artifacts
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.ipynb_checkpoints/

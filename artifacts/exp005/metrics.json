@@ -1,0 +1,1124 @@
+{
+  "experiment": "EXP005",
+  "seed": 42,
+  "train_seasons": [
+    2022,
+    2023,
+    2024
+  ],
+  "val_season": 2025,
+  "n_train": 192201,
+  "n_val": 64328,
+  "n_features": 95,
+  "new_features": [
+    "this_over_prev2",
+    "this_over_prev3",
+    "this_over_streak_len",
+    "this_over_extra_streak",
+    "dew_x_bowl_style"
+  ],
+  "cat_features": [
+    "league",
+    "venue_id",
+    "pitch",
+    "batting_team",
+    "bowling_team",
+    "batter_id",
+    "non_striker_id",
+    "bowler_id",
+    "field_plan",
+    "prev_ball",
+    "this_over_last",
+    "batter_role",
+    "batter_bat_hand",
+    "batter_bowl_style",
+    "non_striker_role",
+    "non_striker_bat_hand",
+    "non_striker_bowl_style",
+    "bowler_role",
+    "bowler_bat_hand",
+    "bowler_bowl_style",
+    "this_over_prev2",
+    "this_over_prev3",
+    "dew_x_bowl_style"
+  ],
+  "feature_names": [
+    "league",
+    "venue_id",
+    "pitch",
+    "dew",
+    "temperature_c",
+    "humidity",
+    "innings",
+    "batting_team",
+    "bowling_team",
+    "over",
+    "ball",
+    "delivery",
+    "score",
+    "wickets",
+    "target",
+    "balls_remaining",
+    "batter_id",
+    "non_striker_id",
+    "bowler_id",
+    "batter_runs",
+    "batter_balls",
+    "non_striker_runs",
+    "non_striker_balls",
+    "bowler_balls",
+    "bowler_runs",
+    "bowler_wickets",
+    "fielders_out",
+    "field_plan",
+    "prev_ball",
+    "batter_role",
+    "batter_bat_hand",
+    "batter_bowl_style",
+    "batter_born",
+    "batter_debut_season",
+    "batter_career_strike_rate",
+    "batter_career_bat_avg",
+    "batter_career_economy",
+    "batter_career_bowl_sr",
+    "non_striker_role",
+    "non_striker_bat_hand",
+    "non_striker_bowl_style",
+    "non_striker_born",
+    "non_striker_debut_season",
+    "non_striker_career_strike_rate",
+    "non_striker_career_bat_avg",
+    "non_striker_career_economy",
+    "non_striker_career_bowl_sr",
+    "bowler_role",
+    "bowler_bat_hand",
+    "bowler_bowl_style",
+    "bowler_born",
+    "bowler_debut_season",
+    "bowler_career_strike_rate",
+    "bowler_career_bat_avg",
+    "bowler_career_economy",
+    "bowler_career_bowl_sr",
+    "boundary_m",
+    "altitude_m",
+    "dew_prone",
+    "runs_required",
+    "required_run_rate",
+    "batter_innings_sr",
+    "this_over_len",
+    "this_over_dots",
+    "this_over_ones",
+    "this_over_twos",
+    "this_over_threes",
+    "this_over_fours",
+    "this_over_sixes",
+    "this_over_wickets",
+    "this_over_extras",
+    "this_over_runs",
+    "this_over_boundaries",
+    "this_over_last",
+    "this_over_prev2",
+    "this_over_prev3",
+    "this_over_streak_len",
+    "this_over_extra_streak",
+    "batter_hist_n",
+    "batter_hist_prob_dot",
+    "batter_hist_prob_double",
+    "batter_hist_prob_extra",
+    "batter_hist_prob_four",
+    "batter_hist_prob_single",
+    "batter_hist_prob_six",
+    "batter_hist_prob_wicket",
+    "bowler_hist_n",
+    "bowler_hist_prob_dot",
+    "bowler_hist_prob_double",
+    "bowler_hist_prob_extra",
+    "bowler_hist_prob_four",
+    "bowler_hist_prob_single",
+    "bowler_hist_prob_six",
+    "bowler_hist_prob_wicket",
+    "dew_x_bowl_style"
+  ],
+  "best_iteration": 329,
+  "tree_count": 330,
+  "learning_rate": 0.1199510022997856,
+  "summary_comparison": [
+    {
+      "model_rule": "EXP003_argmax",
+      "full_macro_f1": 0.37862823900910264,
+      "full_acc": 0.5040884218380799,
+      "full_logloss": 1.3126533596496648,
+      "dev_eval_macro_f1": 0.37808896476607895,
+      "dev_eval_logloss": 1.3211486289249552
+    },
+    {
+      "model_rule": "EXP005_argmax",
+      "full_macro_f1": 0.3739841066811701,
+      "full_acc": 0.5042905111304564,
+      "full_logloss": 1.313623161690337,
+      "dev_eval_macro_f1": 0.3725082044278403,
+      "dev_eval_logloss": 1.322944717348822
+    },
+    {
+      "model_rule": "EXP003+EXP002_rule",
+      "full_macro_f1": 0.41729168757701884,
+      "full_acc": 0.4724381295858724,
+      "full_logloss": 1.3126533596496648,
+      "dev_eval_macro_f1": 0.41520155981000606,
+      "dev_eval_logloss": 1.3211486289249552
+    },
+    {
+      "model_rule": "EXP005+EXP002_rule",
+      "full_macro_f1": 0.4178452486308931,
+      "full_acc": 0.47442793184927246,
+      "full_logloss": 1.313623161690337,
+      "dev_eval_macro_f1": 0.41623264379555686,
+      "dev_eval_logloss": 1.322944717348822
+    }
+  ],
+  "per_class_exp002_rule": [
+    {
+      "class": "dot",
+      "support": 19780,
+      "exp3_adj_f1": 0.5726398346625685,
+      "exp5_adj_prec": 0.6004783358362534,
+      "exp5_adj_rec": 0.5458038422649141,
+      "exp5_adj_f1": 0.5718371778913637,
+      "delta_f1": -0.0008026567712048349
+    },
+    {
+      "class": "double",
+      "support": 4111,
+      "exp3_adj_f1": 0.22855854840527443,
+      "exp5_adj_prec": 0.22094075079149705,
+      "exp5_adj_rec": 0.23765507175869618,
+      "exp5_adj_f1": 0.2289933200515645,
+      "delta_f1": 0.0004347716462900775
+    },
+    {
+      "class": "extra",
+      "support": 2883,
+      "exp3_adj_f1": 0.3141036117012584,
+      "exp5_adj_prec": 0.2978589420654912,
+      "exp5_adj_rec": 0.3281304197016996,
+      "exp5_adj_f1": 0.3122627496286516,
+      "delta_f1": -0.0018408620726068081
+    },
+    {
+      "class": "four",
+      "support": 7401,
+      "exp3_adj_f1": 0.4071879428056164,
+      "exp5_adj_prec": 0.3925925925925926,
+      "exp5_adj_rec": 0.4296716659910823,
+      "exp5_adj_f1": 0.4102961099283917,
+      "delta_f1": 0.0031081671227753405
+    },
+    {
+      "class": "single",
+      "support": 17953,
+      "exp3_adj_f1": 0.4941807324355615,
+      "exp5_adj_prec": 0.5426757428982851,
+      "exp5_adj_rec": 0.4618169665237008,
+      "exp5_adj_f1": 0.4989919051488068,
+      "delta_f1": 0.004811172713245326
+    },
+    {
+      "class": "six",
+      "support": 7236,
+      "exp3_adj_f1": 0.4902031930333817,
+      "exp5_adj_prec": 0.4361484669176977,
+      "exp5_adj_rec": 0.5602542841348811,
+      "exp5_adj_f1": 0.49047244570806364,
+      "delta_f1": 0.00026925267468191905
+    },
+    {
+      "class": "wicket",
+      "support": 4964,
+      "exp3_adj_f1": 0.41416794999547063,
+      "exp5_adj_prec": 0.3743007568279039,
+      "exp5_adj_rec": 0.45829975825946817,
+      "exp5_adj_f1": 0.41206303205940953,
+      "delta_f1": -0.0021049179360611014
+    }
+  ],
+  "paired_bootstrap_ci": {
+    "full_2025_exp002_rule": {
+      "n_matches": 1150,
+      "n_boot": 1000,
+      "observed_delta": 0.0005535610538742741,
+      "boot_mean_delta": 0.0005174231117408219,
+      "boot_std_delta": 0.0012399013884165212,
+      "ci95_low": -0.001902594905545564,
+      "ci95_high": 0.003024452683715141,
+      "prob_positive": 0.658
+    },
+    "full_2025_argmax": {
+      "n_matches": 1150,
+      "n_boot": 1000,
+      "observed_delta": -0.0046441323279325375,
+      "boot_mean_delta": -0.004607762586136156,
+      "boot_std_delta": 0.001442223853479596,
+      "ci95_low": -0.007471577584570106,
+      "ci95_high": -0.0018468530221407795,
+      "prob_positive": 0.0
+    },
+    "dev_eval_exp002_rule": {
+      "n_matches": 575,
+      "n_boot": 1000,
+      "observed_delta": 0.0010310839855507958,
+      "boot_mean_delta": 0.000975284795590019,
+      "boot_std_delta": 0.001714462540344469,
+      "ci95_low": -0.0022772250348372324,
+      "ci95_high": 0.004309625471856566,
+      "prob_positive": 0.706
+    }
+  },
+  "unseen_player_subsets": [
+    {
+      "subset": "full25_all_seen",
+      "N": 41952,
+      "exp3_adj_f1": 0.4285721665553749,
+      "exp5_adj_f1": 0.427701074971615,
+      "delta_f1": -0.0008710915837598643,
+      "exp3_ll": 1.2850686371199458,
+      "exp5_ll": 1.2875002406510885,
+      "delta_ll": 0.00243160353114269
+    },
+    {
+      "subset": "full25_unseen_batter",
+      "N": 8426,
+      "exp3_adj_f1": 0.39059788125760786,
+      "exp5_adj_f1": 0.39006382474260143,
+      "delta_f1": -0.0005340565150064314,
+      "exp3_ll": 1.391412494304992,
+      "exp5_ll": 1.3927992530335953,
+      "delta_ll": 0.0013867587286033878
+    },
+    {
+      "subset": "full25_unseen_bowler",
+      "N": 8992,
+      "exp3_adj_f1": 0.3664893116947425,
+      "exp5_adj_f1": 0.37633437727280566,
+      "delta_f1": 0.009845065578063139,
+      "exp3_ll": 1.4219457823122699,
+      "exp5_ll": 1.4121305749151771,
+      "delta_ll": -0.00981520739709274
+    },
+    {
+      "subset": "full25_unseen_any_player",
+      "N": 22376,
+      "exp3_adj_f1": 0.39583906390377827,
+      "exp5_adj_f1": 0.3992860236440726,
+      "delta_f1": 0.003446959740294353,
+      "exp3_ll": 1.364371016047894,
+      "exp5_ll": 1.3626001362809055,
+      "delta_ll": -0.0017708797669884202
+    },
+    {
+      "subset": "dev_eval_unseen_any",
+      "N": 11306,
+      "exp3_adj_f1": 0.39327208714388956,
+      "exp5_adj_f1": 0.39463211185320385,
+      "delta_f1": 0.0013600247093142892,
+      "exp3_ll": 1.3688264417252107,
+      "exp5_ll": 1.3679058194985192,
+      "delta_ll": -0.0009206222266915365
+    }
+  ],
+  "twenty_seed_stability": {
+    "exp3_full_2025": {
+      "mean": 0.4185604967705693,
+      "std": 0.014102610377295856,
+      "min": 0.3945485254416571,
+      "max": 0.44813565909898534,
+      "scores": [
+        0.412504,
+        0.394549,
+        0.427938,
+        0.434946,
+        0.431236,
+        0.448136,
+        0.418524,
+        0.438834,
+        0.413271,
+        0.40841,
+        0.413674,
+        0.406815,
+        0.416897,
+        0.428707,
+        0.431987,
+        0.410358,
+        0.405585,
+        0.415294,
+        0.395378,
+        0.418169
+      ]
+    },
+    "exp5_full_2025": {
+      "mean": 0.4238254011584625,
+      "std": 0.012158163752738736,
+      "min": 0.40682790053445367,
+      "max": 0.45241880932585404,
+      "scores": [
+        0.418557,
+        0.415218,
+        0.438904,
+        0.432063,
+        0.436272,
+        0.436388,
+        0.408017,
+        0.452419,
+        0.416983,
+        0.432343,
+        0.421404,
+        0.406828,
+        0.430093,
+        0.417798,
+        0.426496,
+        0.410143,
+        0.419787,
+        0.419205,
+        0.407417,
+        0.430174
+      ]
+    },
+    "exp3_dev_eval": {
+      "mean": 0.4148482965635427,
+      "std": 0.022739293225248963,
+      "min": 0.38425603415872267,
+      "max": 0.46653399368727555,
+      "scores": [
+        0.416746,
+        0.409452,
+        0.418455,
+        0.42341,
+        0.417265,
+        0.427275,
+        0.384626,
+        0.424795,
+        0.416472,
+        0.393155,
+        0.393758,
+        0.39158,
+        0.445798,
+        0.432625,
+        0.384256,
+        0.452093,
+        0.466534,
+        0.393888,
+        0.407649,
+        0.397133
+      ]
+    },
+    "exp5_dev_eval": {
+      "mean": 0.422117668334539,
+      "std": 0.023377322936332004,
+      "min": 0.37558641308818747,
+      "max": 0.46575392006365174,
+      "scores": [
+        0.431207,
+        0.39848,
+        0.428401,
+        0.442834,
+        0.433959,
+        0.43247,
+        0.407428,
+        0.427266,
+        0.411511,
+        0.406167,
+        0.410697,
+        0.397041,
+        0.462524,
+        0.439906,
+        0.375586,
+        0.465754,
+        0.449021,
+        0.417895,
+        0.39516,
+        0.409045
+      ]
+    }
+  },
+  "residual_calibration": [
+    {
+      "slice": ". len==1",
+      "N": 10570,
+      "actual%": 39.65941343424787,
+      "exp3_pred%": 38.869189146238206,
+      "exp3_gap_pp": 0.7902242880096608,
+      "exp5_pred%": 39.10203169989483,
+      "exp5_gap_pp": 0.5573817343530365
+    },
+    {
+      "slice": ". len>=2",
+      "N": 5896,
+      "actual%": 56.360244233378566,
+      "exp3_pred%": 53.839701775075085,
+      "exp3_gap_pp": 2.5205424583034812,
+      "exp5_pred%": 54.76556949225744,
+      "exp5_gap_pp": 1.5946747411211248
+    },
+    {
+      "slice": ". len>=3",
+      "N": 2406,
+      "actual%": 61.679135494596835,
+      "exp3_pred%": 58.278093476497325,
+      "exp3_gap_pp": 3.40104201809951,
+      "exp5_pred%": 59.20484276198571,
+      "exp5_gap_pp": 2.4742927326111257
+    },
+    {
+      "slice": "1 len==1",
+      "N": 10397,
+      "actual%": 34.779263249014136,
+      "exp3_pred%": 34.76486514725687,
+      "exp3_gap_pp": 0.014398101757265636,
+      "exp5_pred%": 35.058202671515545,
+      "exp5_gap_pp": -0.27893942250140924
+    },
+    {
+      "slice": "1 len>=2",
+      "N": 4724,
+      "actual%": 49.1532599491956,
+      "exp3_pred%": 47.31040901948276,
+      "exp3_gap_pp": 1.8428509297128386,
+      "exp5_pred%": 48.15336851831859,
+      "exp5_gap_pp": 0.9998914308770139
+    },
+    {
+      "slice": "1 len>=3",
+      "N": 1722,
+      "actual%": 55.16840882694542,
+      "exp3_pred%": 51.728359908250646,
+      "exp3_gap_pp": 3.440048918694771,
+      "exp5_pred%": 52.62672965637214,
+      "exp5_gap_pp": 2.541679170573275
+    },
+    {
+      "slice": "4 len==1",
+      "N": 4505,
+      "actual%": 27.192008879023305,
+      "exp3_pred%": 25.147118226464084,
+      "exp3_gap_pp": 2.0448906525592214,
+      "exp5_pred%": 25.519430109411363,
+      "exp5_gap_pp": 1.6725787696119419
+    },
+    {
+      "slice": "4 len>=2",
+      "N": 1528,
+      "actual%": 50.523560209424076,
+      "exp3_pred%": 43.04025838305827,
+      "exp3_gap_pp": 7.483301826365803,
+      "exp5_pred%": 43.97005845026566,
+      "exp5_gap_pp": 6.553501759158415
+    },
+    {
+      "slice": "4 len>=3",
+      "N": 539,
+      "actual%": 61.781076066790355,
+      "exp3_pred%": 49.66313779157894,
+      "exp3_gap_pp": 12.117938275211415,
+      "exp5_pred%": 50.445039333726996,
+      "exp5_gap_pp": 11.33603673306336
+    },
+    {
+      "slice": "6 len==1",
+      "N": 4216,
+      "actual%": 30.3842504743833,
+      "exp3_pred%": 31.082905718570935,
+      "exp3_gap_pp": -0.6986552441876341,
+      "exp5_pred%": 31.44325904219108,
+      "exp5_gap_pp": -1.0590085678077799
+    },
+    {
+      "slice": "6 len>=2",
+      "N": 1763,
+      "actual%": 53.48837209302325,
+      "exp3_pred%": 51.20487049150809,
+      "exp3_gap_pp": 2.2835016015151623,
+      "exp5_pred%": 53.13406547855695,
+      "exp5_gap_pp": 0.35430661446630296
+    },
+    {
+      "slice": "6 len>=3",
+      "N": 702,
+      "actual%": 61.53846153846154,
+      "exp3_pred%": 57.91878301880386,
+      "exp3_gap_pp": 3.6196785196576826,
+      "exp5_pred%": 59.76497539830924,
+      "exp5_gap_pp": 1.7734861401523005
+    },
+    {
+      "slice": "W len==1",
+      "N": 3079,
+      "actual%": 23.708996427411495,
+      "exp3_pred%": 23.48954654980589,
+      "exp3_gap_pp": 0.21944987760560508,
+      "exp5_pred%": 24.004566230506867,
+      "exp5_gap_pp": -0.29556980309537195
+    },
+    {
+      "slice": "W len>=2",
+      "N": 673,
+      "actual%": 45.76523031203566,
+      "exp3_pred%": 44.06745601817018,
+      "exp3_gap_pp": 1.6977742938654785,
+      "exp5_pred%": 44.731020907925625,
+      "exp5_gap_pp": 1.0342094041100367
+    },
+    {
+      "slice": "W len>=3",
+      "N": 165,
+      "actual%": 58.78787878787879,
+      "exp3_pred%": 57.91775427619835,
+      "exp3_gap_pp": 0.8701245116804373,
+      "exp5_pred%": 57.59136202481449,
+      "exp5_gap_pp": 1.1965167630643023
+    },
+    {
+      "slice": "wd len==1",
+      "N": 2154,
+      "actual%": 24.094707520891365,
+      "exp3_pred%": 20.642305796662892,
+      "exp3_gap_pp": 3.452401724228473,
+      "exp5_pred%": 20.958076560502235,
+      "exp5_gap_pp": 3.1366309603891303
+    },
+    {
+      "slice": "wd len>=2",
+      "N": 710,
+      "actual%": 27.323943661971832,
+      "exp3_pred%": 24.260617884129527,
+      "exp3_gap_pp": 3.063325777842305,
+      "exp5_pred%": 24.497772578734352,
+      "exp5_gap_pp": 2.8261710832374796
+    },
+    {
+      "slice": "wd len>=3",
+      "N": 194,
+      "actual%": 43.81443298969072,
+      "exp3_pred%": 35.67835091018189,
+      "exp3_gap_pp": 8.136082079508832,
+      "exp5_pred%": 35.70777161966471,
+      "exp5_gap_pp": 8.10666137002601
+    },
+    {
+      "slice": "pace dew=0 extra",
+      "N": 35033,
+      "actual%": 4.749807324522593,
+      "exp3_pred%": 4.198664926476008,
+      "exp3_gap_pp": 0.5511423980465855,
+      "exp5_pred%": 4.2084934990993546,
+      "exp5_gap_pp": 0.5413138254232388
+    },
+    {
+      "slice": "pace dew=1 extra",
+      "N": 5350,
+      "actual%": 6.4859813084112155,
+      "exp3_pred%": 5.748870742268137,
+      "exp3_gap_pp": 0.7371105661430786,
+      "exp5_pred%": 5.845174578615655,
+      "exp5_gap_pp": 0.6408067297955604
+    },
+    {
+      "slice": "spin dew=0 extra",
+      "N": 19165,
+      "actual%": 2.9793895121314895,
+      "exp3_pred%": 3.515524831247924,
+      "exp3_gap_pp": -0.5361353191164344,
+      "exp5_pred%": 3.467773737117843,
+      "exp5_gap_pp": -0.4883842249863535
+    },
+    {
+      "slice": "spin dew=1 extra",
+      "N": 3169,
+      "actual%": 7.920479646576208,
+      "exp3_pred%": 6.289341362330349,
+      "exp3_gap_pp": 1.6311382842458588,
+      "exp5_pred%": 6.408928819082966,
+      "exp5_gap_pp": 1.5115508274932417
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "batter_id",
+      "importance": 13.964586516278269,
+      "rank": 1
+    },
+    {
+      "feature": "bowler_id",
+      "importance": 10.28580154579946,
+      "rank": 2
+    },
+    {
+      "feature": "required_run_rate",
+      "importance": 6.49176441754128,
+      "rank": 3
+    },
+    {
+      "feature": "batter_innings_sr",
+      "importance": 4.662133707635669,
+      "rank": 4
+    },
+    {
+      "feature": "boundary_m",
+      "importance": 4.457488692517847,
+      "rank": 5
+    },
+    {
+      "feature": "batter_runs",
+      "importance": 4.009613184510422,
+      "rank": 6
+    },
+    {
+      "feature": "batter_career_strike_rate",
+      "importance": 3.7291921948296562,
+      "rank": 7
+    },
+    {
+      "feature": "venue_id",
+      "importance": 3.2644490379282414,
+      "rank": 8
+    },
+    {
+      "feature": "batter_balls",
+      "importance": 3.1748956563741135,
+      "rank": 9
+    },
+    {
+      "feature": "batter_hist_prob_single",
+      "importance": 3.165786628962452,
+      "rank": 10
+    },
+    {
+      "feature": "pitch",
+      "importance": 3.1604002358362306,
+      "rank": 11
+    },
+    {
+      "feature": "prev_ball",
+      "importance": 3.0730860657023076,
+      "rank": 12
+    },
+    {
+      "feature": "field_plan",
+      "importance": 2.6898307739213445,
+      "rank": 13
+    },
+    {
+      "feature": "batter_hist_prob_four",
+      "importance": 2.3943894427441728,
+      "rank": 14
+    },
+    {
+      "feature": "bowler_hist_prob_extra",
+      "importance": 2.3386855378356235,
+      "rank": 15
+    },
+    {
+      "feature": "fielders_out",
+      "importance": 2.0307639280134335,
+      "rank": 16
+    },
+    {
+      "feature": "this_over_last",
+      "importance": 1.567933640442105,
+      "rank": 17
+    },
+    {
+      "feature": "bowler_hist_prob_dot",
+      "importance": 1.562849600996515,
+      "rank": 18
+    },
+    {
+      "feature": "batting_team",
+      "importance": 1.5452675299637364,
+      "rank": 19
+    },
+    {
+      "feature": "bowler_career_economy",
+      "importance": 1.3647410108875568,
+      "rank": 20
+    },
+    {
+      "feature": "this_over_sixes",
+      "importance": 1.2778638083490725,
+      "rank": 21
+    },
+    {
+      "feature": "this_over_dots",
+      "importance": 1.254678829697838,
+      "rank": 22
+    },
+    {
+      "feature": "batter_career_bat_avg",
+      "importance": 1.0637561829900164,
+      "rank": 23
+    },
+    {
+      "feature": "this_over_extra_streak",
+      "importance": 1.0485655979764923,
+      "rank": 24
+    },
+    {
+      "feature": "innings",
+      "importance": 0.9812159425708218,
+      "rank": 25
+    },
+    {
+      "feature": "this_over_boundaries",
+      "importance": 0.9106154418383113,
+      "rank": 26
+    },
+    {
+      "feature": "bowler_hist_prob_wicket",
+      "importance": 0.8721070386066522,
+      "rank": 27
+    },
+    {
+      "feature": "batter_hist_prob_six",
+      "importance": 0.8332357106063573,
+      "rank": 28
+    },
+    {
+      "feature": "bowler_career_bowl_sr",
+      "importance": 0.7646459200567578,
+      "rank": 29
+    },
+    {
+      "feature": "target",
+      "importance": 0.7643024872139513,
+      "rank": 30
+    },
+    {
+      "feature": "this_over_ones",
+      "importance": 0.6601586249634792,
+      "rank": 31
+    },
+    {
+      "feature": "batter_hist_prob_wicket",
+      "importance": 0.6443181354427598,
+      "rank": 32
+    },
+    {
+      "feature": "balls_remaining",
+      "importance": 0.557618897977058,
+      "rank": 33
+    },
+    {
+      "feature": "batter_hist_prob_double",
+      "importance": 0.5451901532498945,
+      "rank": 34
+    },
+    {
+      "feature": "runs_required",
+      "importance": 0.4803130493672167,
+      "rank": 35
+    },
+    {
+      "feature": "this_over_fours",
+      "importance": 0.4547278482317316,
+      "rank": 36
+    },
+    {
+      "feature": "dew",
+      "importance": 0.44648957924490673,
+      "rank": 37
+    },
+    {
+      "feature": "batter_hist_prob_dot",
+      "importance": 0.4117979043441954,
+      "rank": 38
+    },
+    {
+      "feature": "bowler_hist_prob_four",
+      "importance": 0.3528289380836853,
+      "rank": 39
+    },
+    {
+      "feature": "this_over_extras",
+      "importance": 0.32145778481003107,
+      "rank": 40
+    },
+    {
+      "feature": "bowler_hist_prob_six",
+      "importance": 0.2968637047266772,
+      "rank": 41
+    },
+    {
+      "feature": "bowler_hist_prob_single",
+      "importance": 0.292706951568855,
+      "rank": 42
+    },
+    {
+      "feature": "dew_x_bowl_style",
+      "importance": 0.2890558028029974,
+      "rank": 43
+    },
+    {
+      "feature": "batter_hist_prob_extra",
+      "importance": 0.2757282179730765,
+      "rank": 44
+    },
+    {
+      "feature": "batter_career_bowl_sr",
+      "importance": 0.2724762582581631,
+      "rank": 45
+    },
+    {
+      "feature": "altitude_m",
+      "importance": 0.2692729669951523,
+      "rank": 46
+    },
+    {
+      "feature": "bowler_hist_n",
+      "importance": 0.2636015179019972,
+      "rank": 47
+    },
+    {
+      "feature": "bowler_career_strike_rate",
+      "importance": 0.23529500679986604,
+      "rank": 48
+    },
+    {
+      "feature": "this_over_runs",
+      "importance": 0.2292375387922936,
+      "rank": 49
+    },
+    {
+      "feature": "batter_hist_n",
+      "importance": 0.20418270852276116,
+      "rank": 50
+    },
+    {
+      "feature": "score",
+      "importance": 0.19480403857380849,
+      "rank": 51
+    },
+    {
+      "feature": "non_striker_career_bat_avg",
+      "importance": 0.18508491016132117,
+      "rank": 52
+    },
+    {
+      "feature": "batter_career_economy",
+      "importance": 0.1768781909877234,
+      "rank": 53
+    },
+    {
+      "feature": "batter_role",
+      "importance": 0.17370293135005532,
+      "rank": 54
+    },
+    {
+      "feature": "bowler_bowl_style",
+      "importance": 0.16642745924245947,
+      "rank": 55
+    },
+    {
+      "feature": "batter_born",
+      "importance": 0.16160598846198937,
+      "rank": 56
+    },
+    {
+      "feature": "batter_bowl_style",
+      "importance": 0.16117076379032477,
+      "rank": 57
+    },
+    {
+      "feature": "bowler_career_bat_avg",
+      "importance": 0.16072417660567936,
+      "rank": 58
+    },
+    {
+      "feature": "bowler_debut_season",
+      "importance": 0.15346240029478095,
+      "rank": 59
+    },
+    {
+      "feature": "batter_bat_hand",
+      "importance": 0.15254099664877946,
+      "rank": 60
+    },
+    {
+      "feature": "this_over_prev2",
+      "importance": 0.13942663447933568,
+      "rank": 61
+    },
+    {
+      "feature": "non_striker_runs",
+      "importance": 0.13815683024227746,
+      "rank": 62
+    },
+    {
+      "feature": "this_over_prev3",
+      "importance": 0.12439583127390058,
+      "rank": 63
+    },
+    {
+      "feature": "league",
+      "importance": 0.12334157255430586,
+      "rank": 64
+    },
+    {
+      "feature": "non_striker_career_strike_rate",
+      "importance": 0.1230358934490437,
+      "rank": 65
+    },
+    {
+      "feature": "non_striker_balls",
+      "importance": 0.11286203429971453,
+      "rank": 66
+    },
+    {
+      "feature": "bowler_balls",
+      "importance": 0.103940959316644,
+      "rank": 67
+    },
+    {
+      "feature": "batter_debut_season",
+      "importance": 0.1009804517740676,
+      "rank": 68
+    },
+    {
+      "feature": "non_striker_career_bowl_sr",
+      "importance": 0.10081226178616727,
+      "rank": 69
+    },
+    {
+      "feature": "non_striker_career_economy",
+      "importance": 0.09831542953336289,
+      "rank": 70
+    },
+    {
+      "feature": "humidity",
+      "importance": 0.09102072500823553,
+      "rank": 71
+    },
+    {
+      "feature": "bowling_team",
+      "importance": 0.08698163183209495,
+      "rank": 72
+    },
+    {
+      "feature": "ball",
+      "importance": 0.08175606262287843,
+      "rank": 73
+    },
+    {
+      "feature": "bowler_hist_prob_double",
+      "importance": 0.07812078945638772,
+      "rank": 74
+    },
+    {
+      "feature": "wickets",
+      "importance": 0.07675407642318088,
+      "rank": 75
+    },
+    {
+      "feature": "bowler_wickets",
+      "importance": 0.07442566812075554,
+      "rank": 76
+    },
+    {
+      "feature": "over",
+      "importance": 0.06583169119103194,
+      "rank": 77
+    },
+    {
+      "feature": "non_striker_born",
+      "importance": 0.05451872936029583,
+      "rank": 78
+    },
+    {
+      "feature": "bowler_runs",
+      "importance": 0.049398136808130204,
+      "rank": 79
+    },
+    {
+      "feature": "temperature_c",
+      "importance": 0.046748243743377105,
+      "rank": 80
+    },
+    {
+      "feature": "this_over_len",
+      "importance": 0.045467965929723415,
+      "rank": 81
+    },
+    {
+      "feature": "bowler_born",
+      "importance": 0.04136553323419921,
+      "rank": 82
+    },
+    {
+      "feature": "this_over_twos",
+      "importance": 0.03779239072973186,
+      "rank": 83
+    },
+    {
+      "feature": "non_striker_bowl_style",
+      "importance": 0.03254307909805372,
+      "rank": 84
+    },
+    {
+      "feature": "bowler_role",
+      "importance": 0.03191557795594405,
+      "rank": 85
+    },
+    {
+      "feature": "this_over_streak_len",
+      "importance": 0.02248145799026305,
+      "rank": 86
+    },
+    {
+      "feature": "delivery",
+      "importance": 0.008320573177032565,
+      "rank": 87
+    },
+    {
+      "feature": "non_striker_role",
+      "importance": 0.006444772482767279,
+      "rank": 88
+    },
+    {
+      "feature": "this_over_wickets",
+      "importance": 0.004335333112234253,
+      "rank": 89
+    },
+    {
+      "feature": "non_striker_debut_season",
+      "importance": 0.0037408632086047286,
+      "rank": 90
+    },
+    {
+      "feature": "this_over_threes",
+      "importance": 0.00039904500587524403,
+      "rank": 91
+    },
+    {
+      "feature": "non_striker_id",
+      "importance": 0.0,
+      "rank": 92
+    },
+    {
+      "feature": "dew_prone",
+      "importance": 0.0,
+      "rank": 93
+    },
+    {
+      "feature": "non_striker_bat_hand",
+      "importance": 0.0,
+      "rank": 94
+    },
+    {
+      "feature": "bowler_bat_hand",
+      "importance": 0.0,
+      "rank": 95
+    }
+  ],
+  "runtime_seconds": {
+    "feature_engineering": 3.01,
+    "model_fit": 648.59,
+    "total": 670.91
+  }
+}

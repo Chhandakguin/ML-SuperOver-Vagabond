@@ -1,0 +1,35 @@
+{
+  "experiment": "EXP011",
+  "source_model": "SUB002_ensemble_70_EXP005_20_LR_NL_10_NN",
+  "rule_name": "shrunk_50_round01",
+  "classes": [
+    "dot",
+    "double",
+    "extra",
+    "four",
+    "single",
+    "six",
+    "wicket"
+  ],
+  "multipliers": {
+    "dot": 1.0,
+    "double": 2.8,
+    "extra": 3.1,
+    "four": 1.7,
+    "single": 1.1,
+    "six": 1.5,
+    "wicket": 2.0
+  },
+  "frozen_exp002_multipliers": {
+    "dot": 1.0,
+    "double": 2.609272,
+    "extra": 3.192149,
+    "four": 1.86276,
+    "single": 1.065755,
+    "six": 1.775422,
+    "wicket": 2.26132
+  },
+  "rule_formula": "argmax_c (multipliers[c] * prob[c])",
+  "beats_frozen_exp002_both_heldout": true,
+  "success_criterion_plus_0003_met": false
+}

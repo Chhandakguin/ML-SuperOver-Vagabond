@@ -1,0 +1,124 @@
+{
+  "submission": "SUB002",
+  "train_seasons": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "n_train": 256529,
+  "n_test": 30000,
+  "n_features": 95,
+  "blend_weights": {
+    "CatBoost_EXP005": 0.7,
+    "LR_Nonlinear": 0.2,
+    "EXP008_NN": 0.1
+  },
+  "decision_rule": "inv_freq_alpha_0.6",
+  "multipliers": {
+    "dot": 1.0,
+    "double": 2.609272,
+    "extra": 3.192149,
+    "four": 1.86276,
+    "single": 1.065755,
+    "six": 1.775422,
+    "wicket": 2.26132
+  },
+  "verification_checks": {
+    "row_count": 30000,
+    "exact_30000_rows": true,
+    "columns_match_sample": true,
+    "ids_match_test_exact": true,
+    "ids_match_sample_exact": true,
+    "duplicate_ids": 0,
+    "missing_values": 0,
+    "all_labels_valid": true,
+    "prob_checks": {
+      "CatBoost_EXP005": {
+        "min_sum": 0.9999999999999996,
+        "max_sum": 1.0000000000000004
+      },
+      "LR_Nonlinear": {
+        "min_sum": 0.9999999999999998,
+        "max_sum": 1.0000000000000002
+      },
+      "EXP008_NN": {
+        "min_sum": 0.9999999999999998,
+        "max_sum": 1.0000000000000002
+      },
+      "Ensemble": {
+        "min_sum": 0.9999999999999996,
+        "max_sum": 1.0000000000000004
+      }
+    }
+  },
+  "disagreement_vs_sub001": {
+    "count": 3733,
+    "pct": 12.4433
+  },
+  "class_distribution": {
+    "dot": {
+      "sub001_count": 8081,
+      "sub001_pct": 26.9367,
+      "sub002_argmax_count": 11843,
+      "sub002_argmax_pct": 39.4767,
+      "sub002_count": 8441,
+      "sub002_pct": 28.1367
+    },
+    "double": {
+      "sub001_count": 1955,
+      "sub001_pct": 6.5167,
+      "sub002_argmax_count": 75,
+      "sub002_argmax_pct": 0.25,
+      "sub002_count": 1904,
+      "sub002_pct": 6.3467
+    },
+    "extra": {
+      "sub001_count": 1312,
+      "sub001_pct": 4.3733,
+      "sub002_argmax_count": 421,
+      "sub002_argmax_pct": 1.4033,
+      "sub002_count": 1538,
+      "sub002_pct": 5.1267
+    },
+    "four": {
+      "sub001_count": 3452,
+      "sub001_pct": 11.5067,
+      "sub002_argmax_count": 2376,
+      "sub002_argmax_pct": 7.92,
+      "sub002_count": 3408,
+      "sub002_pct": 11.36
+    },
+    "single": {
+      "sub001_count": 7134,
+      "sub001_pct": 23.78,
+      "sub002_argmax_count": 10410,
+      "sub002_argmax_pct": 34.7,
+      "sub002_count": 6863,
+      "sub002_pct": 22.8767
+    },
+    "six": {
+      "sub001_count": 4133,
+      "sub001_pct": 13.7767,
+      "sub002_argmax_count": 2953,
+      "sub002_argmax_pct": 9.8433,
+      "sub002_count": 3862,
+      "sub002_pct": 12.8733
+    },
+    "wicket": {
+      "sub001_count": 3933,
+      "sub001_pct": 13.11,
+      "sub002_argmax_count": 1922,
+      "sub002_argmax_pct": 6.4067,
+      "sub002_count": 3984,
+      "sub002_pct": 13.28
+    }
+  },
+  "runtime_seconds": {
+    "feature_engineering": 2.56,
+    "catboost_exp005": 624.8,
+    "lr_nonlinear": 188.5,
+    "exp008_nn": 31.29,
+    "total": 849.74
+  }
+}
